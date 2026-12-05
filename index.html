@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Карточки по истории искусств</title>
+<title>Тренажёр для понимания искусства</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Bad+Script&display=swap">
 <style>
 /* VOICE soft, friendly study app, as in the person's references
    IDEA a lavender e-learning app: gradient hero, rounded white cards, progress rings, floating tab bar, a warm flame for the daily streak
@@ -63,6 +63,45 @@ section[hidden]{display:none}
 .toast svg{width:24px;height:24px;filter:brightness(0) invert(1)}
 .toast.on{transform:translate(-50%,0)}
 </style>
+<style>
+/* заставка: надпись прописью и подмигивающий глаз */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:22px;padding:24px;background:var(--bg);color:var(--ink);text-align:center;transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .eye{width:min(34vw,150px);height:auto;opacity:0;transition:opacity .5s}
+#splash .eye g{transform-box:fill-box;transform-origin:center}
+#splash .hand{margin:0;font:400 clamp(24px,7.4vw,46px)/1.3 "Bad Script",cursive;letter-spacing:.01em;white-space:nowrap}
+#splash .hand span{display:block;clip-path:inset(0 100% 0 0)}
+#splash .hand span+span{margin-left:.8em}
+#splash.writing .eye{opacity:1}
+#splash.writing .hand span{animation:write 1.15s cubic-bezier(.45,.1,.55,.95) forwards}
+#splash.writing .hand span+span{animation-delay:1.05s;animation-duration:1.3s}
+#splash.writing .eye g{animation:wink .55s 2.55s ease-in-out}
+@keyframes write{to{clip-path:inset(0 -2% 0 0)}}
+@keyframes wink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.07)}}
+@media (prefers-reduced-motion:reduce){#splash .hand span{clip-path:none}#splash .eye{opacity:1}}
+</style>
+<div id="splash" aria-hidden="true">
+  <svg class="eye" viewBox="0 -14 120 92" fill="none"><g>
+    <path d="M6 39Q60 -6 114 39Q60 84 6 39Z" fill="var(--card)" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="60" cy="39" r="18" fill="url(#gr)"/><circle cx="60" cy="39" r="8" fill="#1c1530"/><circle cx="65.5" cy="33" r="3.6" fill="#fff"/>
+    <path d="M27 18l-7-10M60 7V-5M93 18l7-10" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+  </g></svg>
+  <p class="hand"><span>Искусство повсюду —</span><span>нужно лишь увидеть его</span></p>
+</div>
+<script>
+(function(){
+  var el=document.getElementById("splash"),seen=false,need={data:1,anim:1};
+  try{seen=sessionStorage.getItem("splash")==="1";sessionStorage.setItem("splash","1")}catch(e){}
+  function hide(){el.classList.add("out");setTimeout(function(){el.remove()},500)}
+  window.SPLASH={ok:function(k){delete need[k];if(!need.data&&!need.anim)hide()}};
+  if(seen){el.remove();window.SPLASH={ok:function(){}};return}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){setTimeout(function(){SPLASH.ok("anim")},1600);return}
+  var start=function(){if(el.classList.contains("writing"))return;el.classList.add("writing");setTimeout(function(){SPLASH.ok("anim")},3350)};
+  try{document.fonts.load('40px "Bad Script"',"Искусство").then(start,start)}catch(e){start()}
+  setTimeout(start,900);
+  el.addEventListener("click",function(){SPLASH.ok("anim")});
+})();
+</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="app" id="app">
 <p class="empty" id="loading">Загружаю карточки…</p>
@@ -85,7 +124,7 @@ section[hidden]{display:none}
 <section id="v-start" hidden>
   <div class="topbar"><span class="pill">Демо-версия</span></div>
   <div class="hero" style="grid-template-columns:1fr">
-    <div><div class="sm">История искусств по эпохам</div><h1>Карточки, практика и кабинет репетитора</h1><div class="sm" style="margin-top:-6px">Интервальное повторение, как в Anki, только с фото и проверкой ответа</div></div>
+    <div><div class="sm">Тренажёр для понимания искусства</div><h1>Карточки, практика и кабинет репетитора</h1><div class="sm" style="margin-top:-6px">Интервальное повторение, как в Anki, только с фото и проверкой ответа</div></div>
   </div>
   <div class="roles">
     <button class="role" data-role="student"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="6" width="13" height="15" rx="3"/><path d="M8 3h9.5A3 3 0 0120.5 6v11"/></svg></span><b>Я ученик</b><span>Учить карточки, практика, огонёк за дни подряд</span></button>
@@ -642,8 +681,8 @@ setInterval(()=>{if(view==="learn"&&!cur&&next())renderLearn();if(view==="home")
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 getJ("data/modules.json").then(ms=>Promise.all(ms.map(m=>getJ(m.file).then(cs=>({id:m.id,name:m.name,cards:cs}))))).then(ms=>{
   MODS=ms.map(m=>({id:m.id,name:m.name}));CARDS=ms.flatMap(m=>m.cards);IMG=CARDS.filter(c=>c.img);TOTAL=CARDS.filter(c=>c.m==="m01").length;
-  TERMS=CARDS.filter(c=>c.d).map(c=>({n:c.dn||c.t,d:c.d,k:c.k,m:c.m}));$("#loading").remove();go(location.hash.slice(1))})
-  .catch(()=>{$("#loading").textContent="Не удалось загрузить карточки. Обновите страницу."});
+  TERMS=CARDS.filter(c=>c.d).map(c=>({n:c.dn||c.t,d:c.d,k:c.k,m:c.m}));$("#loading").remove();go(location.hash.slice(1));window.SPLASH&&SPLASH.ok("data")})
+  .catch(()=>{$("#loading").textContent="Не удалось загрузить карточки. Обновите страницу.";window.SPLASH&&SPLASH.ok("data")});
 }
 </script>
 </body>
