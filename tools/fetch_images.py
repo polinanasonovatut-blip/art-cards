@@ -31,7 +31,7 @@ WIDTH = 800
 ALLOWED = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[ -]?by(-sa)?\b|fal\b|free art|attribution\b|no restrictions|copyrighted free use)", re.I)
 FORCE = "--force" in sys.argv
 # в поиске пропускаем явно не те файлы: могилы, двери, звонницы, копии и детали
-BAD = re.compile(r"grave|могил|door|двер|звонниц|belfry|detail|деталь|fragment|фрагмент|copy|копия", re.I)
+BAD = re.compile(r"grave|могил|door|двер|звонниц|belfry|detail|деталь|fragment|фрагмент|copy|копия|stud(y|ies)|этюд|эскиз|sketch", re.I)
 
 
 def get(url, params):
@@ -193,7 +193,7 @@ def main():
             continue
         must = [x.lower() for x in c.get("imgmust", [])]
         found = [n for n in commons_search(q)
-                 if all(x in n.lower() for x in must) and not BAD.search(n)]
+                 if all(any(v in n.lower() for v in x.split("|")) for x in must) and not BAD.search(n)]
         if not found:
             continue
         extra = file_info(found)
