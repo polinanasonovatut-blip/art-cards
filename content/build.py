@@ -25,6 +25,31 @@ M01_DEF = {
  "t-ziggurat-vs-pyramid": "Ступенчатая башня из сырцового кирпича — основание для храма бога наверху"}
 M01_TERM_NAME = {"t-ziggurat-vs-pyramid": "Зиккурат"}
 
+KEEP = ("img", "file", "credit")
+try:
+    from images import IMG
+except ModuleNotFoundError:
+    IMG = {}
+
+
+def finish(mid, cards):
+    """Переносит уже скачанные фото из прежней сборки и добавляет запросы для поиска фото."""
+    old = {}
+    path = os.path.join(OUT, f"{mid}.json")
+    if os.path.exists(path):
+        old = {c["k"]: c for c in json.load(open(path, encoding="utf-8"))}
+    for c in cards:
+        o = old.get(c["k"], {})
+        if not c.get("noimg") and o.get("img") and o.get("credit"):
+            for k in KEEP:
+                if k in o:
+                    c[k] = o[k]
+        if c["k"] in IMG:
+            c["imgq"] = IMG[c["k"]]["q"]
+            c["imgmust"] = IMG[c["k"]].get("must", [])
+    return cards
+
+
 mods = [{"id": "m01", "name": "Древний Восток", "file": "data/m01.json"}]
 src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "m01_base.json"), encoding="utf-8"))
 for c in src:
@@ -41,6 +66,7 @@ for name in ("extra_a", "extra_b", "extra_c"):
     except ModuleNotFoundError:
         pass
 src += EXTRA.get("m01", [])
+src = finish("m01", src)
 json.dump(src, open(os.path.join(OUT, "m01.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 mods[0]["count"] = len(src)
 
@@ -62,6 +88,7 @@ for i in range(2, 14):
             for f in c["f"]:
                 if f.get("ask"):
                     assert f["kw"], (c["k"], f["l"])
+    cards = finish(mid, cards)
     json.dump(cards, open(os.path.join(OUT, f"{mid}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     works = [c for c in cards if not c["k"].startswith("t-")]
     mods.append({"id": mid, "name": mod.NAME, "file": f"data/{mid}.json", "count": len(cards)})

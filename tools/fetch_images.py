@@ -30,6 +30,8 @@ API_COMMONS = "https://commons.wikimedia.org/w/api.php"
 WIDTH = 800
 ALLOWED = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[ -]?by(-sa)?\b|fal\b|free art|attribution\b|no restrictions|copyrighted free use)", re.I)
 FORCE = "--force" in sys.argv
+# в поиске пропускаем явно не те файлы: могилы, двери, звонницы, копии и детали
+BAD = re.compile(r"grave|могил|door|двер|звонниц|belfry|detail|деталь|fragment|фрагмент|copy|копия", re.I)
 
 
 def get(url, params):
@@ -93,7 +95,7 @@ def lead_images(titles, lic="free"):
 
 def commons_search(query):
     """Имена файлов с Commons по поисковому запросу (первые результаты)."""
-    d = get(API_COMMONS, {"action": "query", "list": "search", "srnamespace": 6, "srlimit": 5,
+    d = get(API_COMMONS, {"action": "query", "list": "search", "srnamespace": 6, "srlimit": 20,
                           "srsearch": query})
     names = []
     for r in d.get("query", {}).get("search", []):
@@ -186,10 +188,12 @@ def main():
             continue
         w = c.get("wiki")
         w = (w[0] if isinstance(w, list) else w) or ""
-        q = re.sub(r"\s*\([^)]*\)", "", w).strip()
+        q = c.get("imgq") or re.sub(r"\s*\([^)]*\)", "", w).strip()
         if not q:
             continue
-        found = commons_search(q)
+        must = [x.lower() for x in c.get("imgmust", [])]
+        found = [n for n in commons_search(q)
+                 if all(x in n.lower() for x in must) and not BAD.search(n)]
         if not found:
             continue
         extra = file_info(found)
