@@ -28,7 +28,7 @@ UA = "art-cards/1.0 (educational flashcards; https://github.com)"
 API_EN = "https://en.wikipedia.org/w/api.php"
 API_COMMONS = "https://commons.wikimedia.org/w/api.php"
 WIDTH = 800
-ALLOWED = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[ -]?by(-sa)?\b)", re.I)
+ALLOWED = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[ -]?by(-sa)?\b|fal\b|free art|attribution\b|no restrictions|copyrighted free use)", re.I)
 FORCE = "--force" in sys.argv
 
 
@@ -66,13 +66,13 @@ def plain(s):
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 
-def lead_images(titles):
-    """{название статьи: имя файла главной свободной картинки}"""
+def lead_images(titles, lic="free"):
+    """{название статьи: имя файла главной картинки}; лицензию потом проверяет file_info"""
     out = {}
     for i in range(0, len(titles), 40):
         chunk = titles[i:i + 40]
-        d = get(API_EN, {"action": "query", "prop": "pageimages", "piprop": "name",
-                         "pilicense": "free", "redirects": 1, "titles": "|".join(chunk)})
+        d = get(API_EN, {"action": "query", "prop": "pageimages", "piprop": "name", "pilimit": 50,
+                         "pilicense": lic, "redirects": 1, "titles": "|".join(chunk)})
         q = d.get("query", {})
         alias = {t: t for t in chunk}
         for n in q.get("normalized", []):
@@ -89,6 +89,23 @@ def lead_images(titles):
                 out[k] = found[v]
         time.sleep(0.5)
     return out
+
+
+def commons_search(query):
+    """Имена файлов с Commons по поисковому запросу (первые результаты)."""
+    d = get(API_COMMONS, {"action": "query", "list": "search", "srnamespace": 6, "srlimit": 5,
+                          "srsearch": query})
+    names = []
+    for r in d.get("query", {}).get("search", []):
+        t = r["title"].split(":", 1)[1]
+        if re.search(r"\.(jpe?g|png|tiff?)$", t, re.I):
+            names.append(t)
+    time.sleep(0.5)
+    return names
+
+
+def ok_license(lic):
+    return bool(ALLOWED.match(lic or "")) and not re.search(r"\b(nc|nd)\b", lic or "", re.I)
 
 
 def file_info(files):
@@ -151,18 +168,50 @@ def main():
                 if t and leads.get(t):
                     c["_file"] = leads[t]
                     break
+    # 2) если свободной главной картинки нет — берём любую главную, лицензию проверим ниже
+    rest = [c for c in need if not c.get("file") and not c.get("_file")]
+    t2 = sorted({t for c in rest for t in (c["wiki"] if isinstance(c.get("wiki"), list) else [c.get("wiki")]) if t})
+    leads2 = lead_images(t2, "any") if t2 else {}
+    for c in rest:
+        w = c.get("wiki")
+        for t in (w if isinstance(w, list) else [w]):
+            if t and leads2.get(t):
+                c["_file"] = leads2[t]
+                break
     info = file_info([c.get("file") or c.get("_file") for c in need if c.get("file") or c.get("_file")])
-
-    report = {"ok": [], "nofile": [], "license": [], "error": []}
+    # 3) поиск по Commons для тех, у кого так и нет подходящего файла
     for c in need:
-        f = c.get("file") or c.pop("_file", None)
-        c.pop("_file", None)
+        f = c.get("file") or c.get("_file")
+        if f and f in info and ok_license(info[f]["license"]):
+            continue
+        w = c.get("wiki")
+        w = (w[0] if isinstance(w, list) else w) or ""
+        q = re.sub(r"\s*\([^)]*\)", "", w).strip()
+        if not q:
+            continue
+        found = commons_search(q)
+        if not found:
+            continue
+        extra = file_info(found)
+        for name in found:
+            m = extra.get(name)
+            if m and ok_license(m["license"]) and m["mime"] in ("image/jpeg", "image/png", "image/tiff"):
+                info[name] = m
+                c.pop("file", None)
+                c["_file"] = name
+                c["_search"] = True
+                break
+
+    report = {"ok": [], "search": [], "nofile": [], "license": [], "error": []}
+    for c in need:
+        f = c.pop("_file", None) or c.get("file")
+        searched = c.pop("_search", False)
         if not f or f not in info:
             report["nofile"].append(f"{c['m']} {c['k']} — {c['t']} (wiki: {c.get('wiki')})")
             continue
         meta = info[f]
         lic = meta["license"] or ""
-        if not ALLOWED.match(lic) or re.search(r"\b(nc|nd)\b", lic, re.I):
+        if not ok_license(lic):
             report["license"].append(f"{c['m']} {c['k']} — {c['t']}: {f} ({meta['license'] or 'лицензия не указана'})")
             continue
         ext = ".png" if "png" in meta["mime"] else ".jpg"
@@ -175,7 +224,7 @@ def main():
         c["img"] = rel
         c["file"] = f
         c["credit"] = {"author": meta["author"][:160], "license": meta["license"], "url": meta["page"]}
-        report["ok"].append(f"{c['m']} {c['k']}: {f} — {meta['license']}")
+        report["search" if searched else "ok"].append(f"{c['m']} {c['k']} — {c['t']}: {f} — {meta['license']}")
         time.sleep(0.3)
 
     for p, cards in mods.items():
@@ -183,7 +232,8 @@ def main():
             json.dump(cards, fh, ensure_ascii=False, separators=(",", ":"))
 
     lines = ["# Фото для карточек", ""]
-    names = {"ok": "Загружено", "nofile": "Не нашлось свободной картинки — выбрать вручную (поле file)",
+    names = {"ok": "Загружено", "search": "Найдено поиском по Викискладу — проверь, та ли это работа",
+             "nofile": "Не нашлось свободной картинки — выбрать вручную (поле file)",
              "license": "Лицензия не подошла", "error": "Ошибка загрузки"}
     for k, title in names.items():
         lines += [f"## {title}: {len(report[k])}", ""] + [f"- {x}" for x in report[k]] + [""]
