@@ -1,335 +1,53 @@
 # Фото для карточек
 
-## Загружено: 285
+## Загружено: 4
 
-- m01 narmer: Narmer_Palette.jpg — Public domain
-- m01 djoser: Sakkara_01.jpg — CC BY 3.0
-- m01 sphinx: Sphinx_with_the_third_pyramid.jpg — CC0
-- m01 khufu: Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg — CC BY-SA 4.0
-- m01 scribe: Le_Scribe_accroupi_-_Musée_du_Louvre_Antiquités_égyptiennes_E_3023.jpg — CC0
-- m01 hatshepsut: Templo_funerario_de_Hatshepsut,_Luxor,_Egipto,_2022-04-03,_DD_13.jpg — CC BY-SA 4.0
-- m01 nefertiti: Nofretete_Neues_Museum.jpg — CC BY-SA 3.0
-- m01 tut: CairoEgMuseumTaaMaskMostlyPhotographed.jpg — Public domain
-- m01 abusimbel: Ramsis,_Aswan_Governorate,_Egypt_-_panoramio.jpg — CC BY 3.0
-- m01 ur-standard: Denis_Bourez_-_British_Museum,_London_(8747049029)_(2).jpg — CC BY 2.0
-- m01 ziggurat: Ziggarat_of_Ur_001.jpg — Public domain
-- m01 hammurabi: P1050763_Louvre_code_Hammurabi_face_rwk.JPG — CC BY 3.0
-- m01 lamassu: Iraqi_Museum.jpg — CC BY-SA 4.0
-- m01 ishtar: Berlín,_Museo_de_Pérgamo_05.jpg — CC BY-SA 4.0
-- m01 lionhunt: Exhibition_I_am_Ashurbanipal_king_of_the_world,_king_of_Assyria,_British_Museum_(45972455081).jpg — CC BY-SA 2.0
-- m01 naramsin: Stèle_de_Naram-Sin_-_Musée_du_Louvre_Antiquités_orientales_SB_4_;_AS_6065.jpg — CC0
-- m01 memnon: Colossi_of_Memnon_May_2015_2.JPG — CC BY-SA 4.0
-- m01 karnak-hypostyle: Temple_de_Louxor_68.jpg — CC BY-SA 4.0
-- m01 apadana: Persepolis001.jpg — CC BY-SA 2.5
-- m02 lion-gate: Lion_Gate_-_Mycenae_by_Joy_of_Museums.jpg — CC BY-SA 4.0
-- m02 kroisos: Kouros_anavissos.jpg — Public domain
-- m02 discobolus: Roman_bronze_copy_of_Myron’s_Discobolos,_2nd_century_CE_(Glyptothek_Munich).jpg — CC BY 2.5
-- m02 doryphoros: 02_10_2024_Photo_Paolo_Villa-Napoli-mann-Museo_Archeologico-FO232526tris-Arte_Greca_copia_romana-Policleto_Doriforo_Polykleitos_Doryphoros_from_Pompeii-marmo_marble_carrara.jpg — CC BY 4.0
-- m02 parthenon: The_Parthenon_in_Athens.jpg — CC BY 2.0
-- m02 erechtheion: Erechtheum_Acropolis_Athens.jpg — CC0
-- m02 aphrodite-knidos: Cnidus_Aphrodite_Altemps_Inv8619.jpg — Public domain
-- m02 nike-samothrace: Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg — CC0
-- m02 venus-milo: Front_views_of_the_Venus_de_Milo.jpg — CC BY-SA 4.0
-- m02 laocoon: Laocoön_and_his_sons_group.jpg — CC0
-- m02 colosseum: Colosseo_2020.jpg — CC BY-SA 4.0
-- m02 pantheon: Pantheon_(Rome)_-_Right_side_and_front.jpg — CC BY-SA 4.0
-- m02 augustus-prima-porta: Statue-Augustus.jpg — Public domain
-- m02 trajans-column: Trajan's_Column_HD.jpg — CC BY-SA 4.0
-- m02 marcus-aurelius: Equestrian_statue_of_Marcus_Aurelius_(Rome).jpg — CC BY-SA 4.0
-- m02 bull-leaping: Knossos_bull_leaping_fresco.jpg — Public domain
-- m02 mask-agamemnon: Athens_—_Mask_of_Agamemnon.jpg — Public domain
-- m02 delphi-charioteer: Vognstyreren-fra_Delfi2.jpg — Public domain
-- m02 artemision-bronze: Artemision_in_Museum.jpg — CC BY 4.0
-- m02 riace: Reggio_calabria_museo_nazionale_bronzi_di_riace.jpg — Public domain
-- m02 parthenon-frieze: Cavalcade_west_frieze_Parthenon_BM.jpg — Public domain
-- m02 apoxyomenos: Apoxyomenos_Pio-Clementino_Inv1185_n2.jpg — Public domain
-- m02 dying-gaul: Dying_gaul.jpg — CC BY 2.0
-- m02 villa-mysteries: Villa_of_the_Mysteries_in_Pompeii.jpg — CC BY-SA 4.0
-- m02 ara-pacis: Ara_Pacis_(SW).jpg — CC BY-SA 4.0
-- m02 fayum: Fayum-34.jpg — Public domain
-- m03 galla-placidia: Mausoleum_of_Galla_Placidia_in_Ravenna.JPG — CC BY-SA 4.0
-- m03 sant-apollinare-nuovo: Ravenna,_sant'apollinare_nuovo,_ext._01.JPG — CC BY-SA 3.0
-- m03 hagia-sophia: Hagia_Sophia_(228968325).jpeg — CC BY-SA 3.0
-- m03 san-vitale: Basilica_of_San_Vitale.jpg — CC BY-SA 4.0
-- m03 barberini-ivory: Ivoire_Barberini_-_Musée_du_Louvre_Objets_d'art_OA_9063_;_MND_211.jpg — CC0
-- m03 pantocrator-sinai: Spas_vsederzhitel_sinay.jpg — Public domain
-- m03 vladimir-icon: Virgin_of_Vladimir.jpg — Public domain
-- m03 book-of-kells: KellsFol032vChristEnthroned.jpg — Public domain
-- m03 ebbo-gospels: Ebbo_Gospels_St_Mark.jpg — Public domain
-- m03 aachen-chapel: Aachener_Dom_Oktogon.jpg — CC BY-SA 3.0
-- m03 gero-cross: Gerokreuz_full_20050903.jpg — CC BY-SA 3.0
-- m03 san-marco: Venezia_Basilica_di_San_Marco_Fassade_2.jpg — Public domain
-- m03 chora: Chora_Church_2024.jpg — CC0
-- m03 priscilla: Madonna_catacomb.jpg — Public domain
-- m03 santa-costanza: Mausoleo_di_Santa_Costanza_-_esterno.jpg — CC BY 4.0
-- m03 santa-maria-maggiore: Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg — CC BY-SA 4.0
-- m03 apollinare-classe: Ravenna_BW_1.JPG — Public domain
-- m03 rossano-gospels: RossanoGospelsFolio8vChristBeforePilate.jpg — Public domain
-- m03 sutton-hoo: Sutton_Hoo_helmet_2016.png — Public domain
-- m03 lindisfarne: LindisfarneFol27rIncipitMatt.jpg — Public domain
-- m03 utrecht-psalter: Utrecht104.jpg — Public domain
-- m03 otto-gospels: Evangeliar_otto_III_klein.jpg — Public domain
-- m03 hosios-loukas: Μονή_Οσίου_Λουκά_1290.jpg — CC BY-SA 4.0
-- m03 daphni: Kloster_Daphni_2017.jpg — CC BY-SA 4.0
-- m03 monreale: "Die_Kathedrale_zeigt_in_besonders_eindrucksvoller_Weise_den_normannisch-arabisch-byzantinischen_Baustil"_02.jpg — CC BY-SA 4.0
-- m04 autun: Cathédrale_d'Autun_(71)_-_panoramio.jpg — CC BY-SA 3.0
-- m04 bayeux: Odo_bayeux_tapestry.png — Public domain
-- m04 pisa: View_of_the_Cathedral_facade_from_the_Baptistry_(Pisa).jpg — CC BY 4.0
-- m04 saint-denis: Saint-Denis_-_Façade.jpg — CC BY-SA 4.0
-- m04 chartres: Notre_Dame_de_Chartres.jpg — CC BY-SA 3.0
-- m04 notre-dame: Notre-Dame_de_Paris,_4_October_2017.jpg — CC0
-- m04 reims: Exterior_view_of_the_west_facade_of_Notre-Dame_Cathedral_in_Reims.jpg — CC BY-SA 4.0
-- m04 amiens: 0_Amiens_-_Cathédrale_Notre-Dame_(1).JPG — CC BY 3.0
-- m04 sainte-chapelle: Sainte_Chapelle_-_Upper_level_1.jpg — CC BY-SA 2.5
-- m04 salisbury: SalisburyCathedral-wyrdlight-EastExt.jpg — CC BY-SA 4.0
-- m04 cologne: Kölner_Dom_-_Westfassade_2022_ohne_Gerüst-0968_b.jpg — CC BY-SA 4.0
-- m04 bamberg-rider: Bamberger_Reiter_Dom_Bamberg_P1330479.jpg — CC BY-SA 4.0
-- m04 uta: Naumburg-Uta.JPG — CC BY-SA 3.0
-- m04 speyer: Speyer_dom_11.jpg — CC BY-SA 3.0
-- m04 saint-sernin: Basilique_Saint-Sernin_de_Toulouse_-_exposition_ouest-1-.jpg — CC BY-SA 4.0
-- m04 durham: Durham_MMB_02_Cathedral.jpg — CC BY-SA 4.0
-- m04 moissac: Moissac_4.jpg — Public domain
-- m04 vezelay: Vézelay_-_Basilique_Sainte-Marie-Madeleine_-_Extérieur_-_10.jpg — CC BY-SA 4.0
-- m04 taull: Església_de_Sant_Climent_de_Taüll_(la_Vall_de_Boí)_-_4.jpg — CC BY-SA 2.0
-- m04 portico-gloria: Santiago-Catedral-Portico_de_la_gloria09_(3196740822).jpg — CC BY-SA 2.0
-- m04 mont-saint-michel: Mont-Saint-Michel_vu_du_ciel.jpg — CC BY-SA 4.0
-- m04 westminster: Westminster_Abbey,_Westminster.jpg — CC BY 4.0
-- m04 siena-cathedral: Duomo_di_Siena-9635.jpg — CC BY-SA 4.0
-- m04 strasbourg: Strasbourg_Cathedral_Exterior_-_Diliff.jpg — CC BY-SA 3.0
-- m04 milan-cathedral: Milan_Cathedral_from_Piazza_del_Duomo.jpg — CC BY-SA 3.0
-- m05 cimabue-maesta: Cimabue_-_Maestà_di_Santa_Trinita_-_Google_Art_Project.jpg — Public domain
-- m05 giotto-lamentation: Compianto_sul_Cristo_morto.jpg — Public domain
-- m05 giotto-ognissanti: Giotto,_1267_Around-1337_-_Maestà_-_Google_Art_Project.jpg — Public domain
-- m05 duccio-maesta: Duccio_maesta1021.jpg — Public domain
-- m05 simone-annunciation: Simone_Martini_—_Annunciation_with_St._Margaret_and_St._Ansanus.jpg — CC0
-- m05 lorenzetti-government: Ambrogio_Lorenzetti_-_Allegory_of_the_Good_Government_(detail)_-_WGA13487.jpg — Public domain
-- m05 palazzo-vecchio: Piazza_della_signoria,_palazzo_vecchio,_veduta_01.jpg — CC BY-SA 4.0
-- m05 giotto-campanile: CampanileGiotto-01.jpg — CC BY-SA 2.5
-- m05 doges-palace: (Venice)_Doge's_Palace_and_campanile_of_St._Mark's_Basilica_facing_the_sea.jpg — CC BY-SA 4.0
-- m05 wilton-diptych: Wilton_Diptych.jpg — Public domain
-- m05 sluter-moses: Dijon_-_Puits_de_Moïse_-_01.jpg — CC BY-SA 4.0
-- m05 tres-riches-heures: Anatomical_Man.jpg — Public domain
-- m05 gentile-adoration: Gentile_da_Fabriano_-_Adorazione_dei_Magi_-_Google_Art_ProjectFXD.jpg — Public domain
-- m05 rucellai-madonna: Duccio_-_Rucellai_Madonna.jpg — Public domain
-- m05 simone-maesta: Simone_Martini_-_Maestà_-_Google_Art_Project.jpg — Public domain
-- m05 guidoriccio: Simone_Martini_017.jpg — Public domain
-- m05 triumph-death: Camposanto_Pisa_100.JPG — CC BY-SA 3.0
-- m05 orvieto: Orvieto_-_Duomo_di_Orvieto_-_2023-10-01_01-15-01_001.JPG — CC BY-SA 4.0
-- m05 santa-croce: Basílica_de_la_Santa_Cruz,_Florencia,_Italia,_2022-09-18,_DD_95.jpg — CC BY-SA 4.0
-- m05 palais-papes: Avignon_Palais_des_Papes_2013.jpg — CC BY-SA 3.0
-- m05 pucelle-hours: 4_Jean_Pucelle._Hours_of_Jeanne_d'Evreux._1325-28,_Metropolitan_Museum,_New-York.jpg — Public domain
-- m05 angers-apocalypse: Angers_-_Château_d'Angers_006.jpg — CC BY-SA 4.0
-- m05 st-vitus: PragueCathedral03.jpg — CC BY 2.5
-- m06 brunelleschi-dome: Cattedrale_di_Santa_Maria_del_Fiore_–_Il_Duomo_di_Firenze.jpg — CC BY 2.0
-- m06 masaccio-trinity: Masaccio,_trinità.jpg — Public domain
-- m06 gattamelata: Statue_of_Gattamelata_by_Donatello_-_Padua_2016_(2).jpg — CC BY-SA 4.0
-- m06 angelico-annunciation: Fra_Angelico_-_Annunciation.jpg — Public domain
-- m06 piero-flagellation: Piero_della_Francesca_-_Flagelación_de_Cristo,_1468-1470_(Galleria_Nazionale_delle_Marche,_Urbino).png — Public domain
-- m06 mantegna-dead-christ: The_dead_Christ_and_three_mourners,_by_Andrea_Mantegna.jpg — Public domain
-- m06 botticelli-primavera: Botticelli-primavera.jpg — Public domain
-- m06 botticelli-venus: Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg — Public domain
-- m06 ghent-altarpiece: Ghent_Altarpiece_Google_Art_Project.jpg — Public domain
-- m06 arnolfini: The_Arnolfini_portrait_(1434).jpg — Public domain
-- m06 weyden-descent: El_Descendimiento,_by_Rogier_van_der_Weyden,_from_Prado_in_Google_Earth.jpg — Public domain
-- m06 bosch-garden: The_Garden_of_earthly_delights.jpg — Public domain
-- m06 innocenti: Florence,_Piazza_SS_Annunziata_with_Ospedale_degli_Innocenti_(1419-39)_and_part_of_SS_Annunziata_(1601).jpg — CC BY-SA 4.0
-- m06 pazzi-chapel: Florence,_Santa_Croce,_Cappella_dei_Pazzi,_1440s-70s.jpg — CC BY-SA 4.0
-- m06 uccello-san-romano: San_Romano_Battle_(Paolo_Uccello,_London)_01.jpg — Public domain
-- m06 colleoni: Bartolomeo_Colleoni_by_Andrea_del_Verrocchio.jpg — CC BY-SA 4.0
-- m06 antonello-jerome: Antonello_da_Messina_-_St_Jerome_in_his_study_-_National_Gallery_London.jpg — Public domain
-- m06 perugino-keys: Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg — Public domain
-- m06 ghirlandaio-grandson: Ghirlandaio,_Domenico_-_An_Old_Man_and_His_Grandson_-_Louvre_-_Google_Art_Project.jpg — Public domain
-- m06 virgin-rocks: Leonardo_Da_Vinci_-_Vergine_delle_Rocce_(Louvre).jpg — Public domain
-- m06 merode: Robert_Campin_006.jpg — Public domain
-- m06 memling-judgment: Das_Jüngste_Gericht_(Memling).jpg — Public domain
-- m06 portinari: Hugo_van_der_Goes_-_Portinari_Triptych_(c._1477).jpg — Public domain
-- m06 melun-diptych: Diptyque_de_Melun_reconstitué.jpg — Public domain
-- m07 last-supper: The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg — Public domain
-- m07 mona-lisa: Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg — Public domain
-- m07 michelangelo-david: Michelangelo's_David_-_right_view_2.jpg — CC BY-SA 4.0
-- m07 creation-adam: Michelangelo_-_Creation_of_Adam_(cropped).jpg — Public domain
-- m07 school-athens: "The_School_of_Athens"_by_Raffaello_Sanzio_da_Urbino.jpg — Public domain
-- m07 sistine-madonna: RAFAEL_-_Madonna_Sixtina_(Gemäldegalerie_Alter_Meister,_Dresden,_1513-14._Óleo_sobre_lienzo,_265_x_196_cm).jpg — Public domain
-- m07 giorgione-tempest: Giorgione_-_Das_Gewitter.jpg — Public domain
-- m07 titian-urbino: Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg — Public domain
-- m07 parmigianino-neck: Parmigianino_-_Madonna_and_Child_with_Angels,_known_as_the_Madonna_with_the_Long_Neck.jpg — Public domain
-- m07 durer-self-portrait: Dürer_Alte_Pinakothek.jpg — Public domain
-- m07 isenheim: Isenheim_Altarpiece_-_In_situ_(cropped).jpg — Public domain
-- m07 holbein-ambassadors: Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg — Public domain
-- m07 bruegel-hunters: Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg — Public domain
-- m07 villa-rotonda: Larotonda2009.JPG — CC BY-SA 3.0
-- m07 pieta: Pieta_de_Michelangelo_-_Vaticano.jpg — CC BY 2.5
-- m07 tempietto: San_Pietro_in_Montorio_-_esterno.jpg — CC BY 4.0
-- m07 sacred-profane: Amor_sacro_e_amor_profano_02.jpg — Public domain
-- m07 assunta: Tizian_041.jpg — Public domain
-- m07 chambord: Aerial_image_of_Château_de_Chambord_(view_from_the_southeast).jpg — CC BY-SA 4.0
-- m07 last-judgment-mich: Last_Judgement_(Michelangelo).jpg — Public domain
-- m07 cellini-perseus: Perseus_(Benvenuto_Cellini)_2013_February.jpg — CC BY-SA 3.0
-- m07 bruegel-babel: Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg — Public domain
-- m07 veronese-levi: The_Feast_in_the_House_of_Levi_by_Paolo_Veronese_(edited_2).jpg — Public domain
-- m07 orgaz: El_Greco_-_The_Burial_of_the_Count_of_Orgaz.JPG — Public domain
-- m07 tintoretto-supper: Jacopo_Tintoretto_-_The_Last_Supper_-_WGA22649.jpg — Public domain
-- m08 caravaggio-calling: Caravaggio_—_The_Calling_of_Saint_Matthew.jpg — CC0
-- m08 bernini-teresa: Ecstasy_of_St._Teresa_HDR.jpg — CC BY-SA 4.0
-- m08 st-peters-square: St_Peter's_Square,_Vatican_City_-_April_2007.jpg — CC BY-SA 3.0
-- m08 borromini-carlino: San_Carlo_alle_Quattro_Fontane_-_Front.jpg — CC BY-SA 4.0
-- m08 rubens-elevation: Peter_Paul_Rubens_-_Raising_of_the_Cross_(Antwerp_Cathedral).JPG — Public domain
-- m08 van-dyck-charles: Portrait_de_Charles_1er,_roi_d'Angleterre,_à_la_chasse_-_Antoon_van_Dyck_-_Musée_du_Louvre_Peintures_INV_1236_;_MR_666.jpg — Public domain
-- m08 hals-cavalier: Cavalier_soldier_Hals-1624x.jpg — Public domain
-- m08 night-watch: La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg — Public domain
-- m08 prodigal-son: Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg — Public domain
-- m08 vermeer-pearl: 1665_Girl_with_a_Pearl_Earring.jpg — Public domain
-- m08 las-meninas: Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg — Public domain
-- m08 poussin-arcadia: Nicolas_Poussin_-_Et_in_Arcadia_ego_(deuxième_version).jpg — Public domain
-- m08 versailles: Versailles_Palace_(FRA)_–_Equestrian_Olympic_Venue.jpg — CC BY-SA 3.0
-- m08 lute-player: The_Lute_Player-Caravaggio_(Metropolitan_Museum_of_Art).jpg — Public domain
-- m08 apollo-daphne: Apollo_and_Daphne_(Bernini)_(cropped).jpg — CC BY-SA 4.0
-- m08 baldachin: Baldaquin_Bernin_Saint-Pierre_Vatican.jpg — CC0
-- m08 anatomy-tulp: Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg — Public domain
-- m08 zurbaran-still-life: Francisco_de_Zurbarán_-_Still_Life_with_Lemons,_Oranges_and_a_Rose.jpg — Public domain
-- m08 surrender-breda: Velazquez-The_Surrender_of_Breda.jpg — Public domain
-- m08 danae: Rembrandt_Harmensz._van_Rijn_026.jpg — Public domain
-- m08 claude-sheba: Claude_Lorrain_008.jpg — Public domain
-- m08 milkmaid: Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.png — Public domain
-- m08 view-delft: Vermeer-view-of-delft.jpg — Public domain
-- m08 st-pauls: St_Pauls_aerial_(cropped).jpg — CC BY 2.0
-- m09 zwinger: 2006-07-30_Zwinger_dresden2.jpg — CC BY-SA 2.5
-- m09 watteau-cythera: L'Embarquement_pour_Cythère,_by_Antoine_Watteau,_from_C2RMF_retouched.jpg — Public domain
-- m09 canaletto-stonemason: Canaletto_-_The_Stonemason's_Yard.jpg — Public domain
-- m09 chardin-grace: Le_Bénédicité_de_Jean_Siméon_Chardin_(cropped).jpg — Public domain
-- m09 hogarth-marriage: Marriage_A-la-Mode_1,_The_Marriage_Settlement_-_William_Hogarth.jpg — Public domain
-- m09 vierzehnheiligen: Vierzehnheiligen_Fassade.JPG — CC BY-SA 3.0
-- m09 fragonard-swing: The_Swing_(P430).jpg — Public domain
-- m09 gainsborough-blue-boy: The_Blue_Boy.jpg — Public domain
-- m09 pantheon-paris: Pantheon_of_Paris_007.JPG — CC BY-SA 3.0
-- m09 oath-horatii: Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Musée_du_Louvre_Peintures_INV_3692_;_MR_1432.jpg — Public domain
-- m09 canova-psyche: 0_Psyché_ranimée_par_le_baiser_de_l'Amour_-_Canova_-_Louvre_1.JPG — CC BY 4.0
-- m09 death-marat: Death_of_Marat_by_David.jpg — Public domain
-- m09 goya-charles: La_familia_de_Carlos_IV.jpg — Public domain
-- m09 belvedere: Palacio_Belvedere,_Viena,_Austria,_2020-02-01,_DD_93-95_HDR.jpg — CC BY-SA 4.0
-- m09 watteau-pierrot: Pierrot_-_Antoine_Watteau_-_Musée_du_Louvre_Peintures_MI_1121_-_après_restauration_2024.jpg — Public domain
-- m09 chiswick: Chiswick_House_from_SE_(cropped).jpg — CC BY-SA 4.0
-- m09 sanssouci: Schloss_Sanssouci_2014.jpg — CC BY-SA 3.0
-- m09 wurzburg: Residencia,_Wurzburgo,_Alemania,_2025-10-03,_DD_104.jpg — CC BY-SA 4.0
-- m09 trevi: Trevi_Fountain_-_Roma.jpg — CC BY-SA 4.0
-- m09 piranesi-carceri: Giovanni_Battista_Piranesi_-_Le_Carceri_d'Invenzione_-_Second_Edition_-_1761_-_01_-_Title_Plate.jpg — Public domain
-- m09 petit-trianon: West_facade_of_Petit_Trianon_002.JPG — CC BY-SA 3.0
-- m09 wright-air-pump: An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby,_1768.jpg — Public domain
-- m10 goya-third-may: El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg — Public domain
-- m10 ingres-odalisque: La_grande_odalisque_-_Jean-Auguste_Dominique_Ingres_-_Musée_du_Louvre_Peintures_RF_1158.jpg — Public domain
-- m10 friedrich-wanderer: Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg — Public domain
-- m10 raft-medusa: JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg — Public domain
-- m10 constable-hay-wain: John_Constable_-_The_Hay_Wain_(1821).jpg — Public domain
-- m10 liberty-leading: La_Liberté_guidant_le_peuple_-_Eugène_Delacroix_-_Musée_du_Louvre_Peintures_RF_129_-_après_restauration_2024.jpg — Public domain
-- m10 turner-temeraire: The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg — Public domain
-- m10 burial-ornans: Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project_2.jpg — Public domain
-- m10 millet-gleaners: Jean-François_Millet_-_Gleaners_-_Google_Art_Project_2.jpg — Public domain
-- m10 dejeuner-herbe: Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg — Public domain
-- m10 impression-sunrise: Monet_-_Impression,_Sunrise.jpg — Public domain
-- m10 moulin-galette: Renoir,_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette,_1876.jpg — Public domain
-- m10 rodin-thinker: Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG — Public domain
-- m10 saturn: Francisco_de_Goya,_Saturno_devorando_a_su_hijo_(1819-1823).jpg — Public domain
-- m10 sardanapalus: La_Mort_de_Sardanapale_-_Eugène_Delacroix_-_Musée_du_Louvre_Peintures_RF_2346.jpg — Public domain
-- m10 bertin: Louis-Francois_Bertin.jpg — Public domain
-- m10 crystal-palace: Crystal_Palace_General_view_from_Water_Temple.jpg — Public domain
-- m10 third-class: Honoré_Daumier,_The_Third-Class_Carriage_-_The_Metropolitan_Museum_of_Art.jpg — Public domain
-- m10 olympia: Edouard_Manet_-_Olympia_-_Google_Art_ProjectFXD.jpg — Public domain
-- m10 caillebotte-rain: Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg — Public domain
-- m10 folies-bergere: "Un_Bar_aux_Folies-Bergère"_by_Édouard_Manet_(1882).jpg — Public domain
-- m10 eiffel: Tour_Eiffel_Wikimedia_Commons_(cropped).jpg — Public domain
-- m10 rouen-cathedral: RouenCathedral_Monet_1894.jpg — Public domain
-- m11 grande-jatte: A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg — Public domain
-- m11 card-players: Les_Joueurs_de_cartes,_par_Paul_Cézanne.jpg — Public domain
-- m11 cafe-terrace: Van_Gogh_-_Terrace_of_a_Café_at_Night_(Place_du_Forum)_1888.jpg — Public domain
-- m11 starry-night: Vincent_van_Gogh_Starry_Night.jpg — Public domain
-- m11 lautrec-goulue: Henri_de_Toulouse-Lautrec,_Moulin_Rouge_-_La_Goulue,_1891_-_The_Metropolitan_Museum_of_Art.jpg — Public domain
-- m11 munch-scream: Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg — Public domain
-- m11 hotel-tassel: Victor_Horta_Hotel_Tassel.JPG — CC BY-SA 3.0
-- m11 gauguin-where: Gauguin_-_Where_Do_We_Come_From?_What_Are_We?_Where_Are_We_Going?_(1897-98).jpg — Public domain
-- m11 casa-batllo: Casa_Batllo_Overview_Barcelona_Spain_cut.jpg — CC BY-SA 3.0
-- m11 klimt-kiss: The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg — Public domain
-- m11 water-lilies: Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg — Public domain
-- m11 potato-eaters: De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg — Public domain
-- m11 sunflowers: Vincent_Willem_van_Gogh_127.jpg — Public domain
-- m11 vision-sermon: La_vision_après_le_sermon_(Paul_Gauguin).jpg — Public domain
-- m11 ensor-christ: Christ's_Entry_into_Brussels_in_1889.jpg — Public domain
-- m11 burghers-calais: Statue_bourgeois_calais_rodin.jpg — CC BY-SA 3.0
-- m11 secession-building: Secession_2016,_Vienna.jpg — CC BY-SA 4.0
-- m11 beethoven-frieze: Gustav_Klimt_-_Beethovenfries,_"Die_Sehnsucht_nach_dem_Glück"_(nach_Richard_Wagners_Interpretation_der_IX._Sinfonie_von_Ludwig_van_Beethoven)_-_5987_-_Österreichische_Galerie_Belvedere.jpg — Public domain
-- m11 sainte-victoire: Paul_Cézanne_-_Montagne_Saint-victoire_-_Google_Art_Project.jpg — Public domain
-- m11 rousseau-dream: Henri_Rousseau_-_Le_Rêve_-_Google_Art_Project.jpg — Public domain
-- m11 schiele-family: Egon_Schiele_-_Kauerndes_Menschenpaar_(Die_Familie)_-_4277_-_Österreichische_Galerie_Belvedere.jpg — Public domain
-- m12 rublev-trinity: Angelsatmamre-trinity-rublev-1410.jpg — Public domain
-- m12 ferapontov: Ferapontovo_drone_cut.jpg — CC BY-SA 4.0
-- m12 kolomenskoye: Kolomenskoe_Ascension_Church_and_the_bell_tower_of_the_George_Church.jpg — CC BY-SA 3.0
-- m12 st-basil: Saint_Basil's_Cathedral_in_Moscow.jpg — CC BY-SA 4.0
-- m12 winter-palace: RUS-2016-Aerial-SPB-Winter_Palace_(crop).jpg — CC BY-SA 4.0
-- m12 bryullov-pompeii: Karl_Brullov_-_The_Last_Day_of_Pompeii_-_Google_Art_Project.jpg — Public domain
-- m12 ivanov-appearance: Александр_Андреевич_Иванов_-_Явление_Христа_народу_(Явление_Мессии)_-_Google_Art_Project.jpg — Public domain
-- m12 repin-barge: Ilia_Efimovich_Repin_(1844-1930)_-_Volga_Boatmen_(1870-1873).jpg — Public domain
-- m12 serov-peaches: Walentin_Alexandrowitsch_Serow_Girl_with_Peaches.jpg — Public domain
-- m12 vrubel-demon: Vrubel_Demon.jpg — Public domain
-- m12 vladimir-dormition: Dormition_of_the_Theotokos_Cathedral_Vladimir_2016-06-23_6402.jpg — CC BY-SA 4.0
-- m12 dmitrievsky: Vladimir_StDemetriusCathedral_6875.jpg — CC BY-SA 4.0
-- m12 fili: Church_of_the_Protection_of_the_Theotokos_in_Fili_05.jpg — CC BY-SA 2.0
-- m12 bronze-horseman: The_Bronze_Horseman_(St._Petersburg,_Russia).jpg — CC BY-SA 3.0
-- m12 kazan-cathedral: Собор_Казанской_иконы_Божией_Матери_(г._Санкт-Петербург,_7_октября_2010_г.).JPG — Public domain
-- m12 ninth-wave: Hovhannes_Aivazovsky_-_The_Ninth_Wave_-_Google_Art_Project.jpg — Public domain
-- m12 rooks: RooksBackOfSavrasov.jpg — Public domain
-- m12 unknown-woman: Kramskoy_Portrait_of_a_Woman.jpg — Public domain
-- m13 composition-vii: Composition_VII_-_Wassily_Kandinsky,_GAC.jpg — Public domain
-- m13 boccioni-forms: 'Unique_Forms_of_Continuity_in_Space',_1913_bronze_by_Umberto_Boccioni.jpg — Public domain
-- m13 black-square: Kazimir_Malevich,_1915,_Black_Suprematic_Square,_oil_on_linen_canvas,_79.5_x_79.5_cm,_Tretyakov_Gallery,_Moscow.jpg — Public domain
-- m13 lissitzky-wedge: Klinom_Krasnym_Bej_Belych.JPG — Public domain
-- m13 mondrian-composition: Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg — Public domain
-- m13 park-guell: Parc_guell_-_panoramio.jpg — CC BY 3.0
-- m13 city-rises: The_City_Rises_by_Umberto_Boccioni_1910.jpg — Public domain
-- m13 white-on-white: White_on_White_(Malevich,_1918).png — Public domain
-- m13 lenin-mausoleum: Mauzoleumlenina_(cropped).jpeg — CC BY-SA 3.0
-- m13 broadway-boogie: Piet_Mondrian,_1942_-_Broadway_Boogie_Woogie.jpg — Public domain
+- m02 pergamon-altar — Пергамский алтарь: Pergamon_Museum_in_Berlin.jpg — No restrictions
+- m03 bernward-doors — Двери Бернварда: Bernwardstür.jpg — Attribution
+- m12 pokrova-nerl — Церковь Покрова на Нерли: Bogolyubovo_asv2019-01_img06_Intercession_Church.jpg — FAL
+- m12 kizhi — Преображенская церковь в Кижах: Kizhi_06-2017_img08_Pogost_view.jpg — FAL
 
-## Не нашлось свободной картинки — выбрать вручную (поле file): 33
+## Найдено поиском по Викискладу — проверь, та ли это работа: 30
 
-- m01 menkaure-queen — Статуя Менкаура с царицей (wiki: Menkaure and his queen)
-- m02 peplos-kore — Кора в пеплосе (wiki: Peplos Kore)
-- m04 conques — Церковь Сент-Фуа в Конке (wiki: Abbey Church of Saint-Foy)
-- m05 giotto-kiss — Джотто, «Поцелуй Иуды» (wiki: Kiss of Judas (Giotto))
-- m05 assisi-francis — Сцены жизни святого Франциска в Верхней церкви Ассизи (wiki: Legend of Saint Francis)
-- m05 pietro-birth-virgin — Пьетро Лоренцетти, «Рождество Богородицы» (wiki: Birth of the Virgin (Pietro Lorenzetti))
-- m06 ghiberti-gates — Гиберти, «Райские врата» (wiki: Gates of Paradise)
-- m06 donatello-david — Донателло, «Давид» (wiki: David (Donatello))
-- m07 giambologna-sabines — Джамболонья, «Похищение сабинянок» (wiki: The Rape of the Sabine Women (Giambologna))
-- m08 gentileschi-judith — Артемизия Джентилески, «Юдифь, обезглавливающая Олоферна» (wiki: Judith Slaying Holofernes (Artemisia Gentileschi))
-- m08 cheat-diamonds — Жорж де Латур, «Шулер с бубновым тузом» (wiki: The Cheat with the Ace of Diamonds)
-- m09 houdon-voltaire — Жан Антуан Гудон, «Вольтер в кресле» (wiki: Voltaire Seated)
-- m09 boucher-venus — Франсуа Буше, «Туалет Венеры» (wiki: The Toilette of Venus)
-- m09 reynolds-siddons — Джошуа Рейнольдс, «Миссис Сиддонс в образе Музы трагедии» (wiki: Mrs Siddons as the Tragic Muse)
-- m09 vigee-lebrun — Элизабет Виже-Лебрен, «Автопортрет с дочерью» (wiki: Self-portrait with Her Daughter, Julie)
-- m10 degas-dance-class — Эдгар Дега, «Танцевальный класс» (wiki: The Dance Class (Degas))
-- m10 napoleon-alps — Жак Луи Давид, «Наполеон на перевале Сен-Бернар» (wiki: Napoleon Crossing the Alps)
-- m10 ophelia — Джон Эверетт Милле, «Офелия» (wiki: Ophelia (painting))
-- m11 blue-horses — Франц Марк, «Большие синие лошади» (wiki: The Large Blue Horses)
-- m11 kirchner-street — Эрнст Людвиг Кирхнер, «Улица. Берлин» (wiki: Street, Berlin)
+- m01 menkaure-queen — Статуя Менкаура с царицей: Menkaure and Chamerernebti II.jpg — CC BY-SA 3.0
+- m02 peplos-kore — Кора в пеплосе: ACMA 679 Kore 1.JPG — CC BY-SA 2.5
+- m04 conques — Церковь Сент-Фуа в Конке: Saint Faith Abbey Church of Conques 21.jpg — CC BY-SA 4.0
+- m05 giotto-kiss — Джотто, «Поцелуй Иуды»: Gustave Doré - The Holy Bible - Plate CXLI, The Judas Kiss.jpg — Public domain
+- m05 assisi-francis — Сцены жизни святого Франциска в Верхней церкви Ассизи: Giotto di Bondone - Legend of St Francis - Scenes Nos. 1-3 - WGA09115.jpg — Public domain
+- m05 pietro-birth-virgin — Пьетро Лоренцетти, «Рождество Богородицы»: Church of the Nativity of the Theotokos (Vladykino), Moscow - 2026-6.jpg — CC BY 4.0
+- m06 ghiberti-gates — Гиберти, «Райские врата»: Cast Hall Jacob and Esau from Ghiberti's Gates of Paradise (95244).jpg — CC BY-SA 4.0
+- m06 donatello-david — Донателло, «Давид»: David Self Portrait.jpg — Public domain
+- m07 giambologna-sabines — Джамболонья, «Похищение сабинянок»: Peter Paul Rubens - The Rape of the Sabine Women - WGA20310.jpg — Public domain
+- m08 gentileschi-judith — Артемизия Джентилески, «Юдифь, обезглавливающая Олоферна»: Artemisia Gentileschi - Judith Beheading Holofernes - WGA8563.jpg — Public domain
+- m08 cheat-diamonds — Жорж де Латур, «Шулер с бубновым тузом»: The Cheat with the Ace of Hearts de la Tour.JPG — Public domain
+- m09 houdon-voltaire — Жан Антуан Гудон, «Вольтер в кресле»: Houdon Jean Antoine, Voltaire assis, terre cuite, Musée Fabre, Montpellier.jpg — CC BY-SA 4.0
+- m09 boucher-venus — Франсуа Буше, «Туалет Венеры»: The Toilet of Venus, by François Boucher.jpg — Public domain
+- m09 reynolds-siddons — Джошуа Рейнольдс, «Миссис Сиддонс в образе Музы трагедии»: Reynolds, Sir Joshua - Mrs Siddons as the Tragic Muse - Google Art Project.jpg — Public domain
+- m09 vigee-lebrun — Элизабет Виже-Лебрен, «Автопортрет с дочерью»: Self-portrait with Her Daughter by Elisabeth-Louise Vigée Le Brun.jpg — Public domain
+- m10 degas-dance-class — Эдгар Дега, «Танцевальный класс»: Edgar Germain Hilaire Degas 021.jpg — Public domain
+- m10 napoleon-alps — Жак Луи Давид, «Наполеон на перевале Сен-Бернар»: Napoleon at the Great St. Bernard - Jacques-Louis David - Google Cultural Institute.jpg — Public domain
+- m10 ophelia — Джон Эверетт Милле, «Офелия»: John Everett Millais - Ophelia - Google Art Project.jpg — Public domain
+- m11 blue-horses — Франц Марк, «Большие синие лошади»: Large Blue Horses.jpg — Public domain
+- m11 kirchner-street — Эрнст Людвиг Кирхнер, «Улица. Берлин»: Ernst Ludwig Kirchner, 1913, Street, Berlin, oil on canvas, 120.6 x 91.1 cm, MoMA.jpg — Public domain
+- m12 surikov-morozova — Василий Суриков, «Боярыня Морозова»: Boyarynya Morozova grave.jpg — Public domain
+- m12 novgorod-sophia — Софийский собор в Великом Новгороде: Звонница Софийского собора, Новгородский кремль.jpg — CC BY-SA 4.0
+- m12 kremlin-dormition — Аристотель Фиораванти, Успенский собор Московского Кремля: Northern door of the Assumption Cathedral in Moscow Kremlin, Moscow July 2011-3d.jpg — CC BY-SA 3.0
+- m12 lopukhina — Владимир Боровиковский, «Портрет М. И. Лопухиной»: Vladimir Borovikovskiy - Портрет М.И.Лопухиной - Google Art Project.jpg — Public domain
+- m13 ryabushinsky — Фёдор Шехтель, особняк Рябушинского: Ryabushinsky House 02 by shakko.jpg — CC BY-SA 3.0
+- m13 roerich-guests — Николай Рерих, «Заморские гости»: Nicholas Roerich, Guests from Overseas.jpg — Public domain
+- m13 red-horse — Кузьма Петров-Водкин, «Купание красного коня»: Bathing of a Red Horse (Petrov-Vodkin).jpg — Public domain
+- m13 merchant-tea — Борис Кустодиев, «Купчиха за чаем»: Boris Kustodiev - Merchant's Wife at Tea - Google Art Project.jpg — Public domain
+- m13 composition-viii — Василий Кандинский, «Композиция VIII»: Kandinsky - Composition 8, July 1923.jpg — CC0
+- m13 red-cavalry — Казимир Малевич, «Красная конница»: Red Cavalry Riding.jpg — Public domain
+
+## Не нашлось свободной картинки — выбрать вручную (поле file): 3
+
 - m12 theophanes-spas — Феофан Грек, росписи церкви Спаса Преображения на Ильине улице (wiki: Church of the Transfiguration of Our Saviour on Ilyina Street)
 - m12 levitsky-borshchova — Дмитрий Левицкий, «Портрет Александры Борщовой» (серия «Смолянки») (wiki: Smolyanki)
-- m12 surikov-morozova — Василий Суриков, «Боярыня Морозова» (wiki: Boyarynya Morozova)
 - m12 levitan-eternal — Исаак Левитан, «Над вечным покоем» (wiki: Above the Eternal Tranquility)
-- m12 novgorod-sophia — Софийский собор в Великом Новгороде (wiki: Saint Sophia Cathedral, Veliky Novgorod)
-- m12 kremlin-dormition — Аристотель Фиораванти, Успенский собор Московского Кремля (wiki: Cathedral of the Dormition, Moscow)
-- m12 lopukhina — Владимир Боровиковский, «Портрет М. И. Лопухиной» (wiki: Portrait of Maria Lopukhina)
-- m13 ryabushinsky — Фёдор Шехтель, особняк Рябушинского (wiki: Ryabushinsky Mansion)
-- m13 roerich-guests — Николай Рерих, «Заморские гости» (wiki: Guests from Overseas)
-- m13 red-horse — Кузьма Петров-Водкин, «Купание красного коня» (wiki: Bathing of a Red Horse)
-- m13 merchant-tea — Борис Кустодиев, «Купчиха за чаем» (wiki: The Merchant's Wife at Tea)
-- m13 composition-viii — Василий Кандинский, «Композиция VIII» (wiki: Composition VIII)
-- m13 red-cavalry — Казимир Малевич, «Красная конница» (wiki: Red Cavalry (Malevich))
 
-## Лицензия не подошла: 4
+## Лицензия не подошла: 0
 
-- m02 pergamon-altar — Пергамский алтарь: Pergamon_Museum_in_Berlin.jpg (No restrictions)
-- m03 bernward-doors — Двери Бернварда: Bernwardstür.jpg (Attribution)
-- m12 pokrova-nerl — Церковь Покрова на Нерли: Bogolyubovo_asv2019-01_img06_Intercession_Church.jpg (FAL)
-- m12 kizhi — Преображенская церковь в Кижах: Kizhi_06-2017_img08_Pogost_view.jpg (FAL)
 
 ## Ошибка загрузки: 0
 
