@@ -1,0 +1,80 @@
+[
+ {
+  "id": "m01",
+  "name": "Древний Восток",
+  "file": "data/m01.json",
+  "count": 26
+ },
+ {
+  "id": "m02",
+  "name": "Античность",
+  "file": "data/m02.json",
+  "count": 33
+ },
+ {
+  "id": "m03",
+  "name": "Византия и раннее Средневековье",
+  "file": "data/m03.json",
+  "count": 31
+ },
+ {
+  "id": "m04",
+  "name": "Романика и готика",
+  "file": "data/m04.json",
+  "count": 31
+ },
+ {
+  "id": "m05",
+  "name": "XIV век",
+  "file": "data/m05.json",
+  "count": 31
+ },
+ {
+  "id": "m06",
+  "name": "XV век",
+  "file": "data/m06.json",
+  "count": 31
+ },
+ {
+  "id": "m07",
+  "name": "XVI век",
+  "file": "data/m07.json",
+  "count": 31
+ },
+ {
+  "id": "m08",
+  "name": "XVII век",
+  "file": "data/m08.json",
+  "count": 31
+ },
+ {
+  "id": "m09",
+  "name": "XVIII век",
+  "file": "data/m09.json",
+  "count": 31
+ },
+ {
+  "id": "m10",
+  "name": "XIX век",
+  "file": "data/m10.json",
+  "count": 31
+ },
+ {
+  "id": "m11",
+  "name": "Конец XIX — XX век",
+  "file": "data/m11.json",
+  "count": 31
+ },
+ {
+  "id": "m12",
+  "name": "Русское искусство",
+  "file": "data/m12.json",
+  "count": 33
+ },
+ {
+  "id": "m13",
+  "name": "Модерн, авангард и XX век",
+  "file": "data/m13.json",
+  "count": 31
+ }
+]
