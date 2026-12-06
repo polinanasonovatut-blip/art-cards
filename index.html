@@ -134,7 +134,7 @@ section[hidden]{display:none}
     <div><i>2</i>Ученик вспоминает название, время, место и автора. Тренажёр проверяет ответ и сам назначает повторение. Есть упражнения: узнать по фрагменту, расставить по времени, найти ошибку, термины.</div>
     <div><i>3</i>Репетитор подключает до 10 учеников по коду, открывает модули со сроками и видит, кто занимался и что путает. Отчёт для родителей — в одно нажатие.</div>
   </div>
-  <p class="sample">Сейчас это показ: роль выбирается без входа, ученики в кабинете — пример.</p>
+  <p class="sample">Сейчас это показ: роль выбирается без входа, ученики в кабинете — пример. Открыты 2 модуля из 13: Древний Восток и Античность.</p>
   <p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a></p>
 </section>
 
@@ -445,6 +445,7 @@ let KIDS=[
 const FOCUS={abusimbel:[28,55],djoser:[50,45],hammurabi:[50,12],hatshepsut:[50,68],ishtar:[40,45],khufu:[50,40],lamassu:[18,42],lionhunt:[35,55],naramsin:[45,38],narmer:[30,40],nefertiti:[45,30],scribe:[50,22],sphinx:[25,38],tut:[50,32],"ur-standard":[50,50],ziggurat:[50,50]};
 const Q=new URLSearchParams(location.search),DEFAULT_MODE="demo";
 const LIVE=Q.has("demo")?false:Q.has("live")?true:DEFAULT_MODE==="live";
+const DEMO_MODS=["m01","m02"];
 const DEMO_URL=DEFAULT_MODE==="demo"?location.pathname:location.pathname+"?demo";
 const STRONG={"Название":"узнавание произведений по фото","Время":"датировка","Место":"где создано произведение","Автор":"авторы"};
 
@@ -606,7 +607,7 @@ function renderCram(){const box=$("#cramBox");if(!box)return;$("#pS").textConten
 
 /* ---------- каталог ---------- */
 function stat(c){const s=st(c.k);if(!s)return['новая',''];if(s.s!=="review")return['изучаю','l'];return s.ivl>=21?['выучена','ok']:['через '+Math.max(0,Math.ceil((s.due-Date.now())/DAY))+' д','ok']}
-function renderAll(){const sel=$("#modSel");if(sel.options.length!==MODS.length+1){sel.innerHTML='<option value="">Все модули</option>'+MODS.map(m=>'<option value="'+m.id+'">'+esc(m.name)+'</option>').join("")}
+function renderAll(){const sel=$("#modSel");if(sel.options.length!==MODS.filter(m=>has(m.id)).length+1){sel.innerHTML='<option value="">Все модули</option>'+MODS.filter(m=>has(m.id)).map(m=>'<option value="'+m.id+'">'+esc(m.name)+'</option>').join("")}
   const q=$("#q").value.trim().toLowerCase(),o=opened().filter(id=>!sel.value||id===sel.value),cs=CARDS.filter(c=>o.includes(c.m)&&(!q||(c.t+" "+c.f.map(x=>x.a).join(" ")+" "+c.how.join(" ")).toLowerCase().includes(q)));
   $("#allN").textContent=cs.length+" шт.";
   $("#grid").innerHTML=cs.map(c=>{const x=stat(c);return'<button class="it" data-k="'+c.k+'"><div class="th">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':esc(c.q))+'</div><b>'+esc(c.t)+'</b><span class="chip '+x[1]+'">'+x[0]+'</span></button>'}).join("")||'<p class="empty">Ничего не нашлось.</p>';
@@ -635,7 +636,7 @@ function renderHome(){if(LIVE)livePill();const now=Date.now(),cs=active(),L=list
   $("#mods").querySelectorAll(".mod").forEach(b=>b.onclick=()=>{const id=b.dataset.m,ms=S.settings.mods;if(ms.includes(id)){if(ms.length>1)ms.splice(ms.indexOf(id),1)}else ms.push(id);cur=null;persist();renderHome()});
   const fr=FL.map(l=>{const r=S.fields[l];return r&&r.n?{l,p:Math.round(100*r.ok/r.n)}:null}).filter(Boolean);
   $("#weak").innerHTML=fr.length?'<div class="box">'+fr.map(x=>bar(x.l,x.p)).join("")+'<p>Доля совпадений, когда ты заполняешь поле в режиме «Учить». Это же видит репетитор.</p></div>':'<p class="empty">Заполняй поля в режиме «Учить» — здесь появится, что путаешь чаще: даты, места или авторов.</p>';
-  $("#soon").innerHTML=MODS.filter(m=>!has(m.id)).map(m=>'<div>'+esc(m.name)+'<span>скоро</span></div>').join("");$("#soonW").hidden=!MODS.some(m=>!has(m.id));
+  $("#soon").innerHTML=MODS.filter(m=>!has(m.id)).map(m=>'<div>'+esc(m.name)+'<span>'+(LIVE?"скоро":"в полной версии")+'</span></div>').join("");$("#soonW h2").textContent=LIVE?"Скоро":"Ещё "+MODS.filter(m=>!has(m.id)).length+" модулей — в полной версии";$("#soonW").hidden=!MODS.some(m=>!has(m.id));
   const days=[...Array(7)].map((_,i)=>{const from=i===0?0:dayDue(i,now),to=dayDue(i+1,now);return{l:i===0?"сег.":new Date(now+i*DAY).toLocaleDateString("ru-RU",{weekday:"short"}),n:cs.filter(c=>{const s=st(c.k);return s&&s.s==="review"&&s.due>=from&&s.due<to}).length+(i===0?L.nw.length:0)}});
   const mx=Math.max(1,...days.map(x=>x.n));
   $("#bars").innerHTML=days.map(x=>'<div class="bar'+(x.n?"":" z")+'"><em>'+x.n+'</em><i style="height:'+(x.n?Math.max(8,100*x.n/mx):4)+'%"></i><small>'+x.l+'</small></div>').join("");
@@ -656,7 +657,7 @@ function renderTutor(){if(LIVE)return renderTutorLive();const box=$("#tBox"),N=K
    +'<h2 class="pt">Кабинет репетитора</h2><p class="sample">Ученики и цифры здесь — пример для демо</p>'
    +'<div class="today sum"><div class="tt"><b>'+N+'</b><span>учеников</span></div><div class="tt r"><b>'+tod+'</b><span>занимались сегодня</span></div><div class="tt l"><b>'+late+'</b><span>отстают от срока</span></div></div>'
    +'<div class="h"><h2>Ученики</h2><span>нажмите, чтобы открыть</span></div><div class="kids">'+KIDS.map(k=>'<button class="kid" data-id="'+k.id+'"><span class="av">'+esc(k.name[0])+'</span><div><b>'+esc(k.name)+(k.late?' <span class="chip l">отстаёт</span>':'')+'</b><span class="s">выучено '+k.learned+' из '+TOTAL+' · '+esc(k.last)+'</span></div><span class="fp'+(k.today?"":" off")+'" aria-label="Огонёк: '+k.streak+' дней подряд">'+FLAME+k.streak+'</span></button>').join("")+'</div>'
-   +'<div class="h"><h2>Модули и сроки</h2><span>'+opened().length+' из '+MODS.length+' открыто</span></div><div class="box">'+MODS.map(m=>{const n=CARDS.filter(c=>c.m===m.id).length,on=!S.tut.closed.includes(m.id);return'<div class="mrow"><b>'+esc(m.name)+'<small>'+n+' карточек · '+(on?"открыт ученикам":"закрыт")+'</small></b><button class="sw" data-sw="'+m.id+'" role="switch" aria-checked="'+on+'" aria-label="Открыть ученикам модуль '+esc(m.name)+'"></button>'+(on?'<label class="dl">Выучить к <input type="date" class="date" data-dl="'+m.id+'" value="'+esc(S.tut.dl[m.id]||"")+'"></label>':'')+'</div>'}).join("")+'</div>'
+   +'<div class="h"><h2>Модули и сроки</h2><span>'+opened().length+' из '+MODS.length+' открыто</span></div><div class="box">'+MODS.map(m=>{if(!has(m.id))return'<div class="mrow"><b>'+esc(m.name)+'<small>в полной версии</small></b></div>';const n=CARDS.filter(c=>c.m===m.id).length,on=!S.tut.closed.includes(m.id);return'<div class="mrow"><b>'+esc(m.name)+'<small>'+n+' карточек · '+(on?"открыт ученикам":"закрыт")+'</small></b><button class="sw" data-sw="'+m.id+'" role="switch" aria-checked="'+on+'" aria-label="Открыть ученикам модуль '+esc(m.name)+'"></button>'+(on?'<label class="dl">Выучить к <input type="date" class="date" data-dl="'+m.id+'" value="'+esc(S.tut.dl[m.id]||"")+'"></label>':'')+'</div>'}).join("")+'</div>'
 +'<div class="h"><h2>Что путает группа</h2></div><div class="box">'+FL.map(l=>bar(l,avg(l))).join("")+'<p>Средняя доля верных ответов по каждому полю карточки.</p></div>'
    +'<div class="rows">'+top.map(([k,n])=>rowc(card(k),"забывают "+n+" из "+N)).join("")+'</div>'
    +'<div class="h"><h2>Пригласить ученика</h2></div><div class="box"><div class="code"><b id="code">ART-4K7Q</b><button class="btn2" id="cp">Скопировать</button></div><p id="cpm">Ученик вводит этот код при регистрации и сам придумывает пароль — так он попадает к вам в кабинет.</p></div>'
@@ -918,8 +919,8 @@ function renderAdmin(){const box=$("#aBox");
 function livePill(){const p=document.querySelector("#v-home .topbar .pill");if(!p||!ME)return;p.innerHTML=ME.role==="student"?esc(ME.name):"← Кабинет";const lo=$("#logout");if(lo)lo.hidden=false}
 
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
-getJ("data/modules.json").then(ms=>Promise.all(ms.map(m=>getJ(m.file).then(cs=>({id:m.id,name:m.name,cards:cs}))))).then(ms=>{
-  MODS=ms.map(m=>({id:m.id,name:m.name}));CARDS=ms.flatMap(m=>m.cards);IMG=CARDS.filter(c=>c.img);TOTAL=CARDS.filter(c=>c.m==="m01").length;
+getJ("data/modules.json").then(ms=>Promise.all(ms.map(m=>(LIVE||DEMO_MODS.includes(m.id)?getJ(m.file):Promise.resolve([])).then(cs=>({id:m.id,name:m.name,cards:cs}))))).then(ms=>{
+  MODS=ms.map(m=>({id:m.id,name:m.name}));CARDS=ms.flatMap(m=>m.cards);IMG=CARDS.filter(c=>c.img);TOTAL=CARDS.filter(c=>c.m==="m01").length;if(!LIVE){S.settings.mods=S.settings.mods.filter(has);if(!S.settings.mods.length)S.settings.mods=["m01"]}
   TERMS=CARDS.filter(c=>c.d).map(c=>({n:c.dn||c.t,d:c.d,k:c.k,m:c.m}));$("#loading").remove();if(LIVE)liveBoot().finally(()=>window.SPLASH&&SPLASH.ok("data"));else{go(location.hash.slice(1));window.SPLASH&&SPLASH.ok("data")}})
   .catch(()=>{$("#loading").textContent="Не удалось загрузить карточки. Обновите страницу.";window.SPLASH&&SPLASH.ok("data")});
 }
