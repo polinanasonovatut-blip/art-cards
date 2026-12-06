@@ -457,7 +457,8 @@ const KEY=LIVE?"art-live-v1":"art-demo-v2";
 const blank=()=>({v:1,cards:{},days:{},fields:{},settings:{newPerDay:20,mods:["m01"]},role:null,tut:{closed:[],dl:{m01:dayKey(Date.now()+14*DAY)}},updated:0});
 let S=blank();
 if(!LIVE)try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l&&l.v===1)S=Object.assign(blank(),l)}catch(e){}
-let CARDS=[],IMG=[],TOTAL=0;
+let CARDS=[],IMG=[],TOTAL=0,BASE=[];
+function setCards(list){CARDS=list;IMG=CARDS.filter(c=>c.img);TOTAL=CARDS.filter(c=>c.m==="m01").length;TERMS=CARDS.filter(c=>c.d).map(c=>({n:c.dn||c.t,d:c.d,k:c.k,m:c.m}));cur=null}
 let undo=[],view="start",shown=false,cur=null,typed={},cram={set:"all",q:[],i:0,shown:false,ok:0,n:0},P={m:null},tTimer=null;
 function persist(){S.updated=Date.now();try{localStorage.setItem(LIVE&&ME?KEY+":"+ME.id:KEY,JSON.stringify(S))}catch(e){}if(LIVE)syncSoon()}
 const card=k=>CARDS.find(c=>c.k===k);
@@ -636,7 +637,7 @@ function renderHome(){if(LIVE)livePill();const now=Date.now(),cs=active(),L=list
   $("#mods").querySelectorAll(".mod").forEach(b=>b.onclick=()=>{const id=b.dataset.m,ms=S.settings.mods;if(ms.includes(id)){if(ms.length>1)ms.splice(ms.indexOf(id),1)}else ms.push(id);cur=null;persist();renderHome()});
   const fr=FL.map(l=>{const r=S.fields[l];return r&&r.n?{l,p:Math.round(100*r.ok/r.n)}:null}).filter(Boolean);
   $("#weak").innerHTML=fr.length?'<div class="box">'+fr.map(x=>bar(x.l,x.p)).join("")+'<p>Доля совпадений, когда ты заполняешь поле в режиме «Учить». Это же видит репетитор.</p></div>':'<p class="empty">Заполняй поля в режиме «Учить» — здесь появится, что путаешь чаще: даты, места или авторов.</p>';
-  $("#soon").innerHTML=MODS.filter(m=>!has(m.id)).map(m=>'<div>'+esc(m.name)+'<span>'+(LIVE?"скоро":"в полной версии")+'</span></div>').join("");$("#soonW h2").textContent=LIVE?"Скоро":"Ещё "+MODS.filter(m=>!has(m.id)).length+" модулей — в полной версии";$("#soonW").hidden=!MODS.some(m=>!has(m.id));
+  $("#soon").innerHTML=MODS.filter(m=>!has(m.id)).map(m=>'<div>'+esc(m.name)+'<span>'+(LIVE?"скоро":"в полной версии")+'</span></div>').join("");$("#soonW h2").textContent=LIVE?"Скоро":"Ещё "+MODS.filter(m=>!has(m.id)).length+" модулей — в полной версии";$("#soonW").hidden=LIVE||!MODS.some(m=>!has(m.id));
   const days=[...Array(7)].map((_,i)=>{const from=i===0?0:dayDue(i,now),to=dayDue(i+1,now);return{l:i===0?"сег.":new Date(now+i*DAY).toLocaleDateString("ru-RU",{weekday:"short"}),n:cs.filter(c=>{const s=st(c.k);return s&&s.s==="review"&&s.due>=from&&s.due<to}).length+(i===0?L.nw.length:0)}});
   const mx=Math.max(1,...days.map(x=>x.n));
   $("#bars").innerHTML=days.map(x=>'<div class="bar'+(x.n?"":" z")+'"><em>'+x.n+'</em><i style="height:'+(x.n?Math.max(8,100*x.n/mx):4)+'%"></i><small>'+x.l+'</small></div>').join("");
@@ -757,7 +758,9 @@ function applyMods(rows){const open=rows.filter(r=>r.is_open).map(r=>r.module_id
 async function loadModules(){if(ME.role==="admin"){applyMods(MODS.map(m=>({module_id:m.id,is_open:true})));return}
   const tid=ME.role==="tutor"?ME.id:ME.tutor_id;
   applyMods(tid?await get("tutor_modules?tutor_id=eq."+tid+"&select=module_id,is_open,deadline"):[])}
-async function loadMe(){ME=await rpc("me");if(!ME)return;
+async function loadContent(){const rows=await get("cards_content?select=module_id,cards"),got=rows.map(r=>r.module_id);
+  setCards(BASE.filter(c=>!got.includes(c.m)).concat(...rows.map(r=>r.cards||[])))}
+async function loadMe(){ME=await rpc("me");if(!ME)return;await loadContent();
   const rows=await get("progress?user_id=eq."+ME.id+"&select=state,updated_at"),srv=rows&&rows[0];
   let st=srv&&srv.state&&srv.state.v===1?srv.state:null,loc=null;
   try{loc=JSON.parse(localStorage.getItem(KEY+":"+ME.id)||"null")}catch(e){}
@@ -769,7 +772,7 @@ async function liveBoot(){loadSess();if(!SESS){go("auth");return}
   try{await loadMe()}catch(e){if(e.status===401){go("auth");return}$("#cBox").innerHTML=errBox(e);view="closed";go("closed",true);return}
   const h=location.hash.slice(1);go(h&&!["auth","start","closed"].includes(h)?h:homeOf())}
 async function signOut(){try{await flush()}catch(e){}try{await raw("/auth/v1/logout",{method:"POST"})}catch(e){}
-  saveSess(null);ME=null;S=blank();KIDS=[];TUT=null;ADM=null;lastCode="";cur=null;authTab="in";location.hash="auth";go("auth")}
+  saveSess(null);ME=null;S=blank();KIDS=[];TUT=null;ADM=null;lastCode="";setCards(BASE);authTab="in";location.hash="auth";go("auth")}
 function errBox(e){return'<div class="empty">Не получилось: '+esc(errText(e))+'.<br><button class="btn2" data-retry style="margin-top:10px">Повторить</button></div>'}
 document.addEventListener("click",e=>{if(e.target.closest("[data-retry]"))location.reload();if(e.target.closest("[data-out]"))signOut()});
 function copyTxt(t,el,ok){const bad=()=>{el.textContent="Скопируйте вручную: "+t};try{navigator.clipboard.writeText(t).then(()=>{el.textContent=ok},bad)}catch(e){bad()}}
@@ -861,7 +864,7 @@ function renderTutorLive(){const box=$("#tBox");
    +(N?'<div class="kids">'+KIDS.map(k=>'<button class="kid" data-id="'+k.id+'"><span class="av">'+esc(k.name[0])+'</span><div><b>'+esc(k.name)+(k.late?' <span class="chip l">отстаёт</span>':'')+'</b><span class="s">выучено '+k.learned+' из '+k.total+' · '+esc(k.last)+'</span></div><span class="fp'+(k.today?"":" off")+'" aria-label="Огонёк: '+k.streak+' дней подряд">'+FLAME+k.streak+'</span></button>').join("")+'</div>'
      :'<p class="empty">Пока никого. Отправьте ученикам код ниже: после регистрации они появятся здесь.</p>')
    +'<div class="h"><h2>Пригласить учеников</h2></div><div class="box"><div class="code"><b>'+esc(TUT.code)+'</b><button class="btn2" id="cp">Скопировать</button></div><p id="cpm">Один код на всех учеников: каждый регистрируется с ним и сам придумывает логин и пароль. Мест: '+Math.max(0,ME.max_students-N)+'.</p><button class="skip" id="newCode" style="text-align:left;padding-left:0">Выдать новый код (старый перестанет работать)</button></div>'
-   +'<div class="h"><h2>Модули и сроки</h2><span>'+opened().length+' из '+MODS.length+' открыто</span></div><div class="box">'+MODS.map(m=>{const n=CARDS.filter(c=>c.m===m.id).length,on=!S.tut.closed.includes(m.id);return'<div class="mrow"><b>'+esc(m.name)+'<small>'+n+' карточек · '+(on?"открыт ученикам":"закрыт")+'</small></b><button class="sw" data-sw="'+m.id+'" role="switch" aria-checked="'+on+'" aria-label="Открыть ученикам модуль '+esc(m.name)+'"></button>'+(on?'<label class="dl">Выучить к <input type="date" class="date" data-dl="'+m.id+'" value="'+esc(S.tut.dl[m.id]||"")+'"></label>':'')+'</div>'}).join("")+'</div>'
+   +'<div class="h"><h2>Модули и сроки</h2><span>'+opened().length+' из '+MODS.length+' открыто</span></div><div class="box">'+MODS.map(m=>{const n=CARDS.filter(c=>c.m===m.id).length||m.count||0,on=!S.tut.closed.includes(m.id);return'<div class="mrow"><b>'+esc(m.name)+'<small>'+n+' карточек · '+(on?"открыт ученикам":"закрыт")+'</small></b><button class="sw" data-sw="'+m.id+'" role="switch" aria-checked="'+on+'" aria-label="Открыть ученикам модуль '+esc(m.name)+'"></button>'+(on?'<label class="dl">Выучить к <input type="date" class="date" data-dl="'+m.id+'" value="'+esc(S.tut.dl[m.id]||"")+'"></label>':'')+'</div>'}).join("")+'</div>'
    +(N?'<div class="h"><h2>Что путает группа</h2></div><div class="box">'+FL.map(l=>bar(l,avg(l))).join("")+'<p>Средняя доля верных ответов по каждому полю карточки.</p></div>'
      +(top.length?'<div class="rows">'+top.map(([k,n])=>rowc(card(k),"забывают "+n+" из "+N)).join("")+'</div>':''):'')
    +'<button class="show" id="asSt">Позаниматься самому</button>';
@@ -919,9 +922,9 @@ function renderAdmin(){const box=$("#aBox");
 function livePill(){const p=document.querySelector("#v-home .topbar .pill");if(!p||!ME)return;p.innerHTML=ME.role==="student"?esc(ME.name):"← Кабинет";const lo=$("#logout");if(lo)lo.hidden=false}
 
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
-getJ("data/modules.json").then(ms=>Promise.all(ms.map(m=>(LIVE||DEMO_MODS.includes(m.id)?getJ(m.file):Promise.resolve([])).then(cs=>({id:m.id,name:m.name,cards:cs}))))).then(ms=>{
-  MODS=ms.map(m=>({id:m.id,name:m.name}));CARDS=ms.flatMap(m=>m.cards);IMG=CARDS.filter(c=>c.img);TOTAL=CARDS.filter(c=>c.m==="m01").length;if(!LIVE){S.settings.mods=S.settings.mods.filter(has);if(!S.settings.mods.length)S.settings.mods=["m01"]}
-  TERMS=CARDS.filter(c=>c.d).map(c=>({n:c.dn||c.t,d:c.d,k:c.k,m:c.m}));$("#loading").remove();if(LIVE)liveBoot().finally(()=>window.SPLASH&&SPLASH.ok("data"));else{go(location.hash.slice(1));window.SPLASH&&SPLASH.ok("data")}})
+getJ("data/modules.json").then(ms=>Promise.all(ms.map(m=>(m.file&&DEMO_MODS.includes(m.id)?getJ(m.file):Promise.resolve([])).then(cs=>({id:m.id,name:m.name,count:m.count,cards:cs}))))).then(ms=>{
+  MODS=ms.map(m=>({id:m.id,name:m.name,count:m.count}));BASE=ms.flatMap(m=>m.cards);setCards(BASE);if(!LIVE){S.settings.mods=S.settings.mods.filter(has);if(!S.settings.mods.length)S.settings.mods=["m01"]}
+  $("#loading").remove();if(LIVE)liveBoot().finally(()=>window.SPLASH&&SPLASH.ok("data"));else{go(location.hash.slice(1));window.SPLASH&&SPLASH.ok("data")}})
   .catch(()=>{$("#loading").textContent="Не удалось загрузить карточки. Обновите страницу.";window.SPLASH&&SPLASH.ok("data")});
 }
 </script>

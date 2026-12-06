@@ -46,7 +46,15 @@ create table if not exists public.tutor_modules (
   primary key (tutor_id, module_id)
 );
 
+-- тексты карточек: видят только пользователи с оплаченным доступом
+create table if not exists public.cards_content (
+  module_id text primary key,
+  cards jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
 alter table public.profiles enable row level security;
+alter table public.cards_content enable row level security;
 alter table public.invites enable row level security;
 alter table public.progress enable row level security;
 alter table public.tutor_modules enable row level security;
@@ -311,6 +319,17 @@ grant execute on function public.me_role(), public.is_admin(), public.my_tutor_i
   public.close_access(uuid), public.set_blocked(uuid, boolean), public.invite_info(text)
   to authenticated;
 grant execute on function public.invite_info(text) to anon;
+
+revoke all on public.cards_content from anon;
+revoke insert, update, delete on public.cards_content from authenticated;
+grant select on public.cards_content to authenticated;
+drop policy if exists content_select on public.cards_content;
+create policy content_select on public.cards_content for select to authenticated using (
+  public.is_admin()
+  or (public.me_role() = 'tutor' and public.tutor_active(auth.uid()))
+  or (public.me_role() = 'student' and public.tutor_active(public.my_tutor_id())
+      and exists (select 1 from public.tutor_modules m
+                  where m.tutor_id = public.my_tutor_id() and m.module_id = cards_content.module_id and m.is_open)));
 
 -- ---------- первый вход организатора ----------
 
