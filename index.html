@@ -135,6 +135,7 @@ section[hidden]{display:none}
     <div><i>3</i>Репетитор подключает до 10 учеников по коду, открывает модули со сроками и видит, кто занимался и что путает. Отчёт для родителей — в одно нажатие.</div>
   </div>
   <p class="sample">Сейчас это показ: роль выбирается без входа, ученики в кабинете — пример.</p>
+  <p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a></p>
 </section>
 
 <style>
@@ -397,6 +398,7 @@ section[hidden]{display:none}
 .kact{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.kact .btn2{flex:1}
 .ilist{margin:12px 0 0;padding:0;list-style:none}
 .ilist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.legal{text-align:center;font-size:13px;color:var(--mute);margin:14px 0 0}.legal a{color:var(--mute)}
 .ilist code{font:800 16px/1.2 Manrope,sans-serif;letter-spacing:.05em;color:var(--ink);flex:1}
 </style>
 <section id="v-auth" hidden><div id="authBox"></div></section>
@@ -784,7 +786,8 @@ function renderAuth(){const up=authTab==="up",b=$("#authBox");
   +(up?'<label class="agree"><input type="checkbox" id="aAgree"><span>Даю <a href="legal/consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. С <a href="legal/privacy.html" target="_blank" rel="noopener">политикой обработки данных</a> ознакомлен(а)</span></label>':'')
   +'<p class="err" id="aErr" role="alert"></p><button class="show" id="aGo" type="submit">'+(up?"Зарегистрироваться":"Войти")+'</button>'
   +(up?'':'<p class="hint">Забыли пароль? Попросите репетитора задать новый.</p>')+'</form>'
-  +'<a class="skip" href="'+esc(DEMO_URL)+'">Посмотреть демо без входа</a>';
+  +'<a class="skip" href="'+esc(DEMO_URL)+'">Посмотреть демо без входа</a>'
+  +'<p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a></p>';
   b.querySelectorAll("[data-tab]").forEach(x=>x.onclick=()=>{authTab=x.dataset.tab;renderAuth()});
   const err=$("#aErr"),btn=$("#aGo");
   let codeOk=null;
