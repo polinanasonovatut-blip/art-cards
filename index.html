@@ -135,7 +135,7 @@ section[hidden]{display:none}
     <div><i>3</i>Репетитор подключает до 10 учеников по коду, открывает модули со сроками и видит, кто занимался и что путает. Отчёт для родителей — в одно нажатие.</div>
   </div>
   <p class="sample">Сейчас это показ: роль выбирается без входа, ученики в кабинете — пример. Открыты 2 модуля из 13: Древний Восток и Античность.</p>
-  <p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a></p>
+  <p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a><br>© Насонова П. К., 2026. Все права защищены</p>
 </section>
 
 <style>
@@ -758,8 +758,8 @@ function applyMods(rows){const open=rows.filter(r=>r.is_open).map(r=>r.module_id
 async function loadModules(){if(ME.role==="admin"){applyMods(MODS.map(m=>({module_id:m.id,is_open:true})));return}
   const tid=ME.role==="tutor"?ME.id:ME.tutor_id;
   applyMods(tid?await get("tutor_modules?tutor_id=eq."+tid+"&select=module_id,is_open,deadline"):[])}
-async function loadContent(){const rows=await get("cards_content?select=module_id,cards"),got=rows.map(r=>r.module_id);
-  setCards(BASE.filter(c=>!got.includes(c.m)).concat(...rows.map(r=>r.cards||[])))}
+async function loadContent(){const rows=await get("cards_content?select=module_id,cards"),own=new Set(BASE.map(c=>c.m));
+  setCards(BASE.concat(...rows.filter(r=>!own.has(r.module_id)).map(r=>r.cards||[])))}
 async function loadMe(){ME=await rpc("me");if(!ME)return;await loadContent();
   const rows=await get("progress?user_id=eq."+ME.id+"&select=state,updated_at"),srv=rows&&rows[0];
   let st=srv&&srv.state&&srv.state.v===1?srv.state:null,loc=null;
@@ -791,7 +791,7 @@ function renderAuth(){const up=authTab==="up",b=$("#authBox");
   +'<p class="err" id="aErr" role="alert"></p><button class="show" id="aGo" type="submit">'+(up?"Зарегистрироваться":"Войти")+'</button>'
   +(up?'':'<p class="hint">Забыли пароль? Попросите репетитора задать новый.</p>')+'</form>'
   +'<a class="skip" href="'+esc(DEMO_URL)+'">Посмотреть демо без входа</a>'
-  +'<p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a></p>';
+  +'<p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a><br>© Насонова П. К., 2026. Все права защищены</p>';
   b.querySelectorAll("[data-tab]").forEach(x=>x.onclick=()=>{authTab=x.dataset.tab;renderAuth()});
   const err=$("#aErr"),btn=$("#aGo");
   let codeOk=null;
