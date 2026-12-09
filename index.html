@@ -380,6 +380,37 @@ section[hidden]{display:none}
 .ilist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .ilist code{font:800 16px/1.2 Manrope,sans-serif;letter-spacing:.05em;color:var(--ink);flex:1}
 
+/* не перепутай, цель, коллекция */
+.chg.pair .tile{aspect-ratio:3/4}
+.pdiff{display:grid;gap:8px;margin-top:12px}
+.pdiff div{padding:12px 14px;border-radius:16px;background:var(--card2);font-size:14px;line-height:1.4}
+.pdiff b{display:block;font-size:14px;margin-bottom:2px}
+.goalrow{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px 16px;border-radius:22px;background:var(--card);border:1px dashed var(--accT);text-align:left;font-weight:700;font-size:15px}
+.goalrow i{width:36px;height:36px;border-radius:50%;background:var(--acc2);color:var(--accT);display:grid;place-items:center;flex:none;font-style:normal}
+.goalrow i svg{width:18px;height:18px}
+.gform{display:grid;gap:10px}
+.gform select,.gform input{width:100%}
+.gplan{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--acc2);font-size:14px;line-height:1.45}
+.gplan b{font-size:22px;display:block;letter-spacing:-.02em}
+.swrow{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;font-weight:700}.swrow span{flex:1}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 10px}
+.medal{text-align:center;position:relative}
+.medal .ring{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;padding:5px;background:conic-gradient(var(--accT) calc(var(--p) * 1%),var(--card2) 0);position:relative}
+.medal .ring img,.medal .ring .nf{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--card);background:var(--acc2)}
+.medal:not(.got) .ring img{filter:grayscale(1)}
+.medal:not(.got) .ring img.ld{opacity:.55}
+.medal.got .ring{background:var(--acc)}
+.medal.got .ring::after{content:"";position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#18151f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4b2f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat;border:3px solid var(--card)}
+.medal b{display:block;font-size:13px;line-height:1.2;font-weight:800}
+.medal small{font-size:12px;color:var(--mute);font-weight:600}
+
+/* фото: мягкая подложка, пока грузится, и плавное появление */
+img[data-f]{opacity:0;transition:opacity .35s}img[data-f].ld{opacity:1}
+.sc .face,.mtrack img,.hc img,.it .th:has(img),.rowc .tb:has(img),.tile{background:var(--acc2)}
+.sc .face img{background:transparent}
+@keyframes pulse{50%{opacity:.55}}
+.sc .face:not(:has(img.ld)),.it .th:not(:has(img.ld)):has(img){animation:pulse 1.4s ease-in-out infinite}
+
 /* заставка */
 #splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;background:var(--bg);color:var(--ink);text-align:center;transition:opacity .45s}
 #splash.out{opacity:0;pointer-events:none}
@@ -454,8 +485,11 @@ section[hidden]{display:none}
     <div class="mini off" id="fire"><div class="mt"><span class="flame"><svg viewBox="0 0 64 64"><use href="#flame"/></svg></span><b id="fireN">0</b></div><span class="ft" id="fireT"></span><div class="wk" id="wk"></div></div>
     <div class="mini"><div class="mt"><b id="lrnN">0</b></div><span class="ft" id="lrnT"></span><span class="pbar"><i id="lrnI" style="width:0"></i></span></div>
   </div>
+  <button class="goalrow" id="goalW" data-go="profile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><span>Поставь цель: олимпиаду и дату. Тренажёр сам посчитает, сколько учить в день</span></button>
   <div class="h"><h2>Модули</h2><span id="modsH"></span></div>
   <div class="mlist" id="mods"></div>
+  <div class="h"><h2>Коллекция</h2><button class="lnk" data-go="profile" id="colN"></button></div>
+  <div class="box" id="medW"></div>
   <div id="hardW" hidden><div class="h"><h2>Сложные</h2><button class="lnk" id="hardGo">Повторить</button></div><div class="strip" id="hard"></div></div>
   <div id="soonW"><div class="h"><h2>Скоро</h2></div><div class="box soonl" id="soon"></div></div>
 </section>
@@ -510,12 +544,17 @@ const ICO=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 let TERMS=[];
 const MODES=[
  {id:"type",t:"Напиши ответ",d:"Впиши название, потом время, место и автора",ic:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'},
+ {id:"pair",t:"Не перепутай",d:"Две похожие работы: где какая",ic:'<rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/>'},
  {id:"photo",t:"Узнай по фото",d:"Фото и четыре варианта названия",ic:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>'},
  {id:"chrono",t:"Хронология",d:"Расставь от древнего к новому",ic:'<path d="M3 12h18M7 8v8M12 5v14M17 9v6"/>'},
  {id:"error",t:"Найди ошибку",d:"Одна строка в подписи неверна",ic:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>'},
  {id:"terms",t:"Термины",d:"Узнай термин по определению",ic:'<path d="M6 3.5h9l4 4V20.5H6z"/><path d="M9.5 11h6M9.5 15h6"/>'},
  {id:"cram",t:"Повторить подряд",d:"Все или только сложные, без расписания",ic:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'},
  {id:"frag",t:"По фрагменту",d:"Узнай произведение по детали",ic:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/>'}];
+/* похожие работы, которые часто путают */
+const PAIRS=[["hammurabi","naramsin"],["discobolus","doryphoros"],["venus-milo","aphrodite-knidos"],["kroisos","peplos-kore"],["parthenon","erechtheion"],["riace","artemision-bronze"],["apoxyomenos","doryphoros"],["nike-samothrace","venus-milo"],["ur-standard","vultures"],["gudea","asmar"],["djoser","ziggurat"],["khufu","djoser"],["hatshepsut","abusimbel"],["nefertiti","amarna-family"],["tut","mask-agamemnon"],["lion-gate","ishtar"],["pergamon-altar","ara-pacis"],["marcus-aurelius","augustus-prima-porta"],["lamassu","lionhunt"],["memnon","abusimbel"],["colosseum","pantheon"],["menkaure-queen","scribe"],["delphi-charioteer","riace"],["dying-gaul","laocoon"],["parthenon-frieze","ara-pacis"]];
+const GOALS=["ВсОШ по искусству (МХК)","«Высшая проба» по истории искусств","МОШ по истории искусств","ДВИ МГУ по истории искусства","Экзамен или своя цель"];
+const REP={m01:"nefertiti",m02:"discobolus"};
 let KIDS=[
  {id:"anya",name:"Аня К.",g:"f",streak:12,today:true,last:"сегодня",learned:19,acc:{"Название":95,"Время":64,"Место":90,"Автор":88},late:false,act:[9,0,7,14,10,11,8,15,12,9,13,10,12,11],forget:["naramsin","hammurabi","sphinx"],mix:[["naramsin","hammurabi","Обе стелы найдены в Сузах, путает, какая аккадская, а какая вавилонская"]]},
  {id:"misha",name:"Миша Л.",g:"m",streak:3,today:true,last:"сегодня",learned:11,acc:{"Название":82,"Время":41,"Место":73,"Автор":60},late:false,act:[0,5,7,0,0,6,9,0,4,0,0,10,7,9],forget:["sphinx","khufu","scribe","lamassu","hatshepsut"],mix:[["khufu","sphinx","Сфинкса связывают с Хафрой, а пирамиду с Хуфу; оба памятника IV династии"],["lamassu","ishtar","Путает Ассирию и Вавилон"]]},
@@ -538,6 +577,12 @@ let S=blank();
 if(!LIVE)try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l&&l.v===1)S=Object.assign(blank(),l)}catch(e){}
 let CARDS=[],IMG=[],TOTAL=0,BASE=[];
 const isTerm=c=>!!c.d||c.k.startsWith("t-");
+/* лёгкие копии фото: w/ для карточки, t/ для миниатюр; если копии нет, берём оригинал */
+const wsrc=(u,t)=>u&&/\.(jpe?g|png)$/i.test(u)?u.replace(/\/([^/]+)\.(jpe?g|png)$/i,(m,n)=>"/"+(t?"t":"w")+"/"+n+".webp"):u;
+const im=(u,t,alt,lazy)=>'<img src="'+wsrc(u,t)+'" data-f="'+u+'" onerror="this.onerror=null;this.src=this.dataset.f" alt="'+(alt||"")+'"'+(lazy?' loading="lazy"':'')+' decoding="async">';
+document.addEventListener("load",e=>{const t=e.target;if(t&&t.tagName==="IMG")t.classList.add("ld")},true);
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.src.indexOf(t.dataset.f||"#")>=0)t.classList.add("ld")},true);
+const warm={};function prefetch(u){if(!u||warm[u])return;warm[u]=1;const i=new Image();i.decoding="async";i.src=wsrc(u)}
 function setCards(list){CARDS=list;IMG=CARDS.filter(c=>c.img&&!isTerm(c));TOTAL=CARDS.filter(c=>c.m==="m01").length;TERMS=CARDS.filter(c=>c.d).map(c=>({n:c.dn||c.t,d:c.d,k:c.k,m:c.m}));cur=null}
 let undo=[],view="start",flipped=false,flying=false,cur=null,cram={set:"all",q:[],i:0,shown:false,ok:0,n:0},P={m:null},tTimer=null;
 function persist(){S.updated=Date.now();try{localStorage.setItem(LIVE&&ME?KEY+":"+ME.id:KEY,JSON.stringify(S))}catch(e){}if(LIVE)syncSoon()}
@@ -553,14 +598,18 @@ function fireInfo(){const now=Date.now(),met=done(S.days[dayKey(now)])>=GOAL;let
 function toast(h){const t=$("#toast");t.innerHTML=h;t.classList.add("on");clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove("on"),3000)}
 function bump(kind){const t=today(),b=done(t);t[kind]=(t[kind]||0)+1;persist();if(b<GOAL&&done(t)>=GOAL){const f=fireInfo();toast(FLAME+"<span>Огонёк горит! "+f.s+" "+plural(f.s,"день","дня","дней")+" подряд</span>")}}
 const bar=(l,p)=>p==null?'<div class="br"><span>'+esc(l)+'</span><span class="tr"></span><em>нет</em></div>':'<div class="br"><span>'+esc(l)+'</span><span class="tr"><i class="'+(p<60?"lo":"")+'" style="width:'+p+'%"></i></span><em>'+p+'%</em></div>';
-const rowc=(c,sub)=>'<button class="rowc" data-k="'+c.k+'"><span class="tb">'+(c.img?'<img src="'+c.img+'" alt="">':"?")+'</span><div><b>'+esc(c.t)+'</b><span>'+esc(sub)+'</span></div><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></button>';
+const rowc=(c,sub)=>'<button class="rowc" data-k="'+c.k+'"><span class="tb">'+(c.img?im(c.img,1,"",1):"?")+'</span><div><b>'+esc(c.t)+'</b><span>'+esc(sub)+'</span></div><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></button>';
 const fmtDate=s=>{const d=new Date(s+"T12:00");return isNaN(d)?"":d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})};
 
 /* ---------- learn (как в прототипе) ---------- */
 function lists(now){const learn=[],rev=[],nw=[];
   for(const c of active()){const s=st(c.k);if(!s)nw.push(c);else if(s.s==="learn"||s.s==="relearn")learn.push(c);else if(s.due<=now)rev.push(c)}
   learn.sort((a,b)=>st(a.k).due-st(b.k).due);
-  return{learn,rev,nw:nw.slice(0,Math.max(0,S.settings.newPerDay-today().n))}}
+  return{learn,rev,nw:nw.slice(0,Math.max(0,perDay()-today().n))}}
+function goalInfo(){const g=S.settings.goal;if(!g||!g.d)return null;const days=Math.ceil((new Date(g.d+"T23:59").getTime()-Date.now())/DAY);
+  const newLeft=active().filter(c=>!st(c.k)).length,study=Math.max(1,days-7);return{n:g.n||"Цель",d:g.d,days,newLeft,rec:Math.max(3,Math.min(60,Math.ceil(newLeft/study)))}}
+function perDay(){const gi=goalInfo();return gi&&gi.days>0&&S.settings.auto!==false?gi.rec:S.settings.newPerDay}
+const goalShort=n=>String(n).replace(/[«»()]/g,"").replace(/ по .*$/,"").trim();
 function next(){const now=Date.now(),L=lists(now);
   const dueL=L.learn.filter(c=>st(c.k).due<=now);if(dueL.length)return dueL[0];
   if(L.rev.length&&L.nw.length)return (today().r+today().n)%3===2?L.nw[0]:L.rev[0];
@@ -585,13 +634,18 @@ function grade(g){if(!cur)return;const now=Date.now(),k=cur.k,prev=st(k)?{...st(
   undo.push({k,prev,day:dayKey(now),tp:{...t},fp:JSON.stringify(S.fields||{})});if(undo.length>30)undo.shift();
   const a=askFor(cur);if(a.length===1&&FL.includes(a[0])){const r=S.fields[a[0]]||(S.fields[a[0]]={ok:0,n:0});r.n++;if(g>=3)r.ok++}
   if(g===1)t.a++;
-  S.cards[k]=sched(prev,g,now);flipped=false;cur=null;bump(prev?"r":"n");renderLearn()}
+  S.cards[k]=sched(prev,g,now);const mid=cur.m;flipped=false;cur=null;bump(prev?"r":"n");checkBadge(mid);renderLearn()}
+function modFull(id){const mc=CARDS.filter(c=>c.m===id);return mc.length&&learned(mc)===mc.length}
+function checkBadge(id){S.badges=S.badges||{};if(S.badges[id]||!modFull(id))return;S.badges[id]=isoToday();persist();toast(FLAME+"<span>Новый значок: «"+esc(modName(id))+"»</span>")}
+function medals(){const o=opened();S.badges=S.badges||{};o.forEach(id=>{if(!S.badges[id]&&modFull(id))S.badges[id]=isoToday()});
+  return'<div class="medals">'+MODS.filter(m=>o.includes(m.id)).map(m=>{const mc=CARDS.filter(c=>c.m===m.id),l=learned(mc),got=!!S.badges[m.id],r=card(REP[m.id])||IMG.find(c=>c.m===m.id);
+    return'<div class="medal'+(got?" got":"")+'"><div class="ring" style="--p:'+(mc.length?Math.round(100*l/mc.length):0)+'">'+(r&&r.img?im(r.img,1,"",1):'<span class="nf"></span>')+'</div><b>'+esc(m.name)+'</b><small>'+(got?"получен "+esc(fmtDate(S.badges[m.id])):l+" из "+mc.length)+'</small></div>'}).join("")+'</div>'}
 function undoLast(){const u=undo.pop();if(!u)return;if(u.prev)S.cards[u.k]=u.prev;else delete S.cards[u.k];S.days[u.day]=u.tp;try{if(u.fp)S.fields=JSON.parse(u.fp)}catch(e){}
   cur=card(u.k);flipped=true;persist();renderLearn(true)}
 const modName=id=>(MODS.find(x=>x.id===id)||{name:id}).name;
 const LOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>';
 function pic(c,tag){const term=isTerm(c);
-  const inner=c.img?'<img src="'+c.img+'" alt="'+(term?"Пример: "+esc(c.ex||""):"Произведение для узнавания")+'">'
+  const inner=c.img?im(c.img,0,term?"Пример: "+esc(c.ex||""):"Произведение для узнавания")
     :'<div class="q">'+esc(c.q||c.t)+'</div>'+(c.link?'<a class="look" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+LOOK+'Посмотреть изображение</a>':"");
   return '<div class="pic">'+inner+(tag?'<span class="tag">'+tag+'</span>':"")+'</div>'}
 function ring(p,size,stroke,track,col){const r=(size-stroke)/2,C=2*Math.PI*r;return '<svg viewBox="0 0 '+size+' '+size+'" class="r"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="'+stroke+'"/>'+(p>0.005?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'"/>':"")+'</svg>'}
@@ -624,12 +678,14 @@ function renderLearn(keep){const box=$("#learnBox");if(!keep||!cur){cur=next();f
   if(!flipped){
     box.innerHTML='<div class="cardx fc front" id="fc" role="button" tabindex="0" aria-label="Перевернуть карточку">'+pic(cur,(isTerm(cur)?"Термин":tag)+" · "+esc(modName(cur.m)))+'<div class="body"><div class="ask">'+askText(cur)+'</div><div class="tap">'+TURN+(s?"Ответь про себя и нажми на карточку":"Новая карточка: нажми и запомни ответ")+'</div></div></div>'
       +'<div class="sbar"><button class="show" id="flip">Показать ответ</button><div class="keys kb">Пробел: перевернуть</div></div>';
-    $("#fc").onclick=flip;$("#flip").onclick=flip;return}
+    $("#fc").onclick=flip;$("#flip").onclick=flip;setTimeout(warmNext,300);return}
+  warmNext();
   const pv=g=>fmt(sched(s,g,now),now);
   box.innerHTML='<div class="cardx fc back" id="fc">'+pic(cur,tag)+'<div class="body">'+backHtml(cur,askFor(cur))+'</div></div>'
     +'<div class="sbar"><div class="yn"><button class="gb ga" data-g="1">Не знаю<small>снова через '+pv(1)+'</small></button><button class="gb gg" data-g="3">Знаю<small>снова через '+pv(3)+'</small></button></div><div class="keys">Свайп влево: не знаю, вправо: знаю</div></div>';
   box.querySelectorAll(".yn .gb").forEach(b=>b.onclick=()=>fly(b.dataset.g==="3"));
   swipe($("#fc"),fly)}
+function warmNext(){const L=lists(Date.now());[...L.learn,...L.rev,...L.nw].filter(c=>c!==cur&&c.img).slice(0,4).forEach(c=>prefetch(c.img))}
 function flip(){if(!cur||flipped)return;flipped=true;renderLearn(true);scrollTo({top:0});const el=$("#fc");
   if(el&&el.animate&&!RM())el.animate([{transform:"perspective(1000px) rotateY(75deg)",opacity:.35},{transform:"none",opacity:1}],{duration:260,easing:"ease-out"})}
 function fly(yes){if(flying||!cur||!flipped)return;const el=$("#fc"),g=yes?3:1;
@@ -721,18 +777,25 @@ function mkErr(c,pl){const ys=pl.map(x=>x.y),dmin=Math.max(25,(Math.max(...ys)-M
   return null}
 function build(m){const pl=pool();
   if(m==="type")return shuf(pl.filter(c=>!c.d&&c.f.some(x=>x.l==="Название"&&x.ask))).slice(0,8).map(c=>({c,typed:{},done:false,res:null}));
+  if(m==="pair")return pairQs(pl);
   if(m==="photo"||m==="frag")return shuf(pl).slice(0,8).map(c=>({c,a:null,opts:shuf([c,...shuf(pl.filter(x=>x!==c)).slice(0,3)]),fx:(FOCUS[c.k]||[50,50])[0]+Math.random()*12-6,fy:(FOCUS[c.k]||[50,50])[1]+Math.random()*10-5}));
   if(m==="terms"){const ak=new Set(active().map(c=>c.k)),tp=TERMS.filter(t=>ak.has(t.k));return shuf(tp).slice(0,8).map(t=>({t,a:null,opts:shuf([t,...shuf(TERMS.filter(x=>x!==t&&x.m===t.m)).concat(shuf(TERMS.filter(x=>x.m!==t.m))).slice(0,3)])}))}
   if(m==="chrono"){const ys0=pl.map(c=>c.y),gap=Math.max(5,Math.round((Math.max(...ys0)-Math.min(...ys0))/7)),out=[];for(let r=0;r<4;r++){let set=[];for(let i=0;i<300;i++){set=shuf(pl).slice(0,4);const ys=set.map(c=>c.y).sort((a,b)=>a-b);if(ys.every((y,j)=>j===0||y-ys[j-1]>=gap))break}out.push({items:set,sel:[],done:false})}return out}
   if(m==="error")return shuf(pl).map(c=>mkErr(c,pl)).filter(Boolean).slice(0,8);
   return[]}
+function pairQs(pl){const ok=new Set(pl.map(c=>c.k)),seen=new Set(),out=[];
+  const add=(a,b)=>{if(!a||!b||a===b||!ok.has(a)||!ok.has(b))return;const key=[a,b].sort().join("|");if(seen.has(key))return;seen.add(key);out.push([card(a),card(b)])};
+  topMix(S.mix,10).forEach(([a,b])=>add(a,b));
+  shuf(PAIRS).forEach(([a,b])=>add(a,b));
+  shuf(pl).forEach(c=>{const near=pl.filter(x=>x!==c&&x.m===c.m&&(!c.r||x.r===c.r)&&typeof x.y==="number").sort((p,q)=>Math.abs(p.y-c.y)-Math.abs(q.y-c.y))[0];if(near)add(c.k,near.k)});
+  return out.slice(0,8).map(([a,b])=>{const t=Math.random()<.5?a:b;return{t,items:shuf([a,b]),pick:null}})}
 function startMode(m){P={m,q:build(m),i:0,ok:0};if(m!=="cram"&&!P.q.length){P={m:null};toast("<span>Для этого задания пока мало карточек</span>");return}if(m==="cram")cramStart();else renderP();scrollTo(0,0)}
 function info(c){return'<div class="blk"><h3>'+esc(c.t)+'</h3><p>'+esc(val(c,"Время")||"")+'<br>'+esc(val(c,"Место")||"")+'</p></div><div class="blk"><h3>Как узнать</h3><ol>'+c.how.slice(0,2).map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol></div>'}
 function renderP(){const box=$("#pBox"),app=$("#app");
   if(!P.m){if(view==="practice")app.classList.remove("study");const f=fireInfo(),d=Math.min(done(today()),GOAL),n=pool().length;
     box.innerHTML='<div class="topbar"><h1 class="pt" style="margin:0">Практика</h1><span class="fp'+(f.met?"":" off")+'">'+FLAME+f.s+'</span></div><p class="sample" style="margin-top:-6px">Каждый ответ идёт в цель дня: '+d+' из '+GOAL+'</p>'
       +(!active().length?'<p class="empty">Репетитор пока не открыл модули. Практика появится, когда он их откроет.</p>':'<div class="modes">'+MODES.map(m=>'<button class="mode" data-m="'+m.id+'"><span class="g">'+ICO(m.ic)+'</span><b>'+m.t+'</b><span>'+m.d+'</span></button>').join("")+'</div>');
-    box.querySelectorAll(".mode").forEach(b=>b.onclick=()=>startMode(b.dataset.m));box.querySelectorAll(".mode").forEach(b=>{if((n<4&&["photo","frag","chrono","error"].includes(b.dataset.m))||(!n&&b.dataset.m==="type"))b.disabled=true});return}
+    box.querySelectorAll(".mode").forEach(b=>b.onclick=()=>startMode(b.dataset.m));box.querySelectorAll(".mode").forEach(b=>{if((n<4&&["photo","frag","chrono","error","pair"].includes(b.dataset.m))||(!n&&b.dataset.m==="type"))b.disabled=true});return}
   if(view==="practice")app.classList.add("study");
   const M=MODES.find(x=>x.id===P.m);
   const top='<div class="topbar"><button class="rb" id="pX" aria-label="Закрыть">'+XSVG+'</button><h2>'+M.t+'</h2><span class="rb" style="font-size:13px;font-weight:800" id="pS">'+(P.m==="cram"?cram.ok+"/"+cram.n:P.ok+"/"+P.q.length)+'</span></div>';
@@ -742,28 +805,33 @@ function renderP(){const box=$("#pBox"),app=$("#app");
   if(P.i>=P.q.length){const r=P.ok,n=P.q.length;
     box.innerHTML=top+'<div class="done"><div class="big"><b style="font-size:26px">'+r+'/'+n+'</b></div><h2>'+(r===n?"Идеально!":r*2>=n?"Хороший результат":"Есть что повторить")+'</h2><p>Верно '+r+' из '+n+'</p><button class="show" id="again">Ещё раз</button><button class="skip" id="hub">Все задания</button></div>';
     bindX();$("#again").onclick=()=>startMode(P.m);$("#hub").onclick=()=>{P={m:null};renderP()};return}
-  const q=P.q[P.i],chosen=P.m==="chrono"||P.m==="type"?q.done:P.m==="error"?q.pick!=null:q.a!=null;
+  const q=P.q[P.i],chosen=P.m==="chrono"||P.m==="type"?q.done:P.m==="error"||P.m==="pair"?q.pick!=null:q.a!=null;
   const prog='<div class="progl"><span>Задание '+(P.i+1)+' из '+P.q.length+'</span><span>верно: '+P.ok+'</span></div><div class="prog"><i style="width:'+(100*P.i/P.q.length)+'%"></i></div>'+(P.m==="type"?'<div class="layw" style="margin-top:12px"><div class="seg lay" data-lay role="group" aria-label="Что спрашивать"></div></div>':"");
   let body="";
-  if(P.m==="type"){const c=q.c,a=askFor(c);
+  if(P.m==="pair"){const done=q.pick!=null;
+    body='<div class="body" style="padding-top:6px"><div class="prompt">'+(done?(q.items[q.pick]===q.t?"Верно!":"Не та. «"+esc(q.t.t)+"» отмечена зелёным"):"Где «"+esc(q.t.t)+"»?")+'</div><div class="chg pair">'
+      +q.items.map((c,i)=>'<button class="tile'+(done?(c===q.t?" ok":i===q.pick?" no":""):"")+'" data-p="'+i+'"'+(done?" disabled":"")+' aria-label="Работа '+(i+1)+'">'+im(c.img,1)+(done?'<span class="cap">'+esc(c.t)+'<br>'+esc(tparts(val(c,"Время")||"")[0])+'</span>':"")+'</button>').join("")+'</div>'
+      +(done?'<div class="pdiff">'+q.items.map(c=>'<div><b>'+esc(c.t)+'</b>'+esc((c.how||[])[0]||"")+'</div>').join("")+'</div>':"")+'</div>'}
+  else if(P.m==="type"){const c=q.c,a=askFor(c);
     if(!q.done)body=pic(c,"")+'<div class="body"><div class="prompt">Что это? Напиши, что помнишь</div><div class="form tin">'+a.map(l=>'<label class="fl"><span>'+esc(l)+'</span><input class="inp" data-l="'+esc(l)+'" enterkeyhint="next" autocomplete="off" spellcheck="false" placeholder="'+esc(PH[l]||"")+'" value="'+esc(q.typed[l]||"")+'"></label>').join("")+'</div><p class="thint">Хватит главного: века или периода, страны или города, фамилии автора. Дословно писать не нужно</p></div>';
     else body=pic(c,"")+'<div class="body"><div class="res" style="margin-top:0">'+q.res.map(r=>'<div class="fr '+(r.ok?"ok":"no")+'"><span class="lab">'+esc(r.l)+'</span><div><div class="val">'+esc(r.l==="Время"?tparts(r.a)[0]:r.a)+'</div><span class="you">'+(r.v?(r.ok?"✓ ":"твой ответ: ")+esc(r.v):"не заполнено")+'</span></div></div>').join("")+'</div>'
       +(c.how&&c.how.length?'<div class="blk"><h3>Как узнать</h3><ol>'+c.how.slice(0,2).map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol></div>':"")+'</div>'}
   else if(P.m==="photo"||P.m==="frag"||P.m==="terms"){const right=q.c||q.t;
-    const media=P.m==="terms"?'<div class="pic"><div class="q" style="font-size:clamp(19px,4.8vw,23px)">'+esc(q.t.d)+'</div></div>':(P.m==="frag"&&!chosen)?'<div class="frag" role="img" aria-label="Фрагмент произведения" style="background-image:url('+q.c.img+');background-position:'+q.fx.toFixed(0)+'% '+q.fy.toFixed(0)+'%"></div>':pic(q.c,"");
+    const media=P.m==="terms"?'<div class="pic"><div class="q" style="font-size:clamp(19px,4.8vw,23px)">'+esc(q.t.d)+'</div></div>':(P.m==="frag"&&!chosen)?'<div class="frag" role="img" aria-label="Фрагмент произведения" style="background-image:url('+wsrc(q.c.img)+');background-position:'+q.fx.toFixed(0)+'% '+q.fy.toFixed(0)+'%"></div>':pic(q.c,"");
     body=media+'<div class="body"><div class="prompt">'+(P.m==="terms"?"Какой это термин?":P.m==="frag"?"Чья это деталь?":"Что это?")+'</div><div class="opts">'+q.opts.map((o,i)=>'<button class="opt'+(chosen?(o===right?" ok":i===q.a?" no":""):"")+'" data-i="'+i+'"'+(chosen?" disabled":"")+'>'+esc(o.t||o.n)+'</button>').join("")+'</div>'
       +(chosen?(P.m==="terms"?'<div class="blk"><h3>Как узнать</h3><ol>'+card(q.t.k).how.map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol></div>':info(q.c)):"")+'</div>'}
   else if(P.m==="chrono"){const order=[...q.items].sort((a,b)=>a.y-b.y);
     body='<div class="body" style="padding-top:6px"><div class="prompt">'+(q.done?(q.right?"Верно! Порядок правильный":"Правильный порядок показан номерами"):"Нажимай от самого древнего к самому новому")+'</div><div class="chg">'+q.items.map((c,i)=>{const pos=q.sel.indexOf(i),place=order.indexOf(c);
       const cls=q.done?(q.sel[place]===i?" ok":" no"):(pos>=0?" sel":"");const num=q.done?place+1:(pos>=0?pos+1:0);
-      return'<button class="tile'+cls+'" data-i="'+i+'"'+(q.done?" disabled":"")+' aria-label="Произведение '+(i+1)+'"><img src="'+c.img+'" alt="">'+(num?'<span class="n">'+num+'</span>':"")+(q.done?'<span class="cap">'+esc(c.t)+'<br>'+esc((val(c,"Время")||"").split("·")[0].trim())+'</span>':"")+'</button>'}).join("")+'</div></div>'}
+      return'<button class="tile'+cls+'" data-i="'+i+'"'+(q.done?" disabled":"")+' aria-label="Произведение '+(i+1)+'">'+im(c.img,1)+(num?'<span class="n">'+num+'</span>':"")+(q.done?'<span class="cap">'+esc(c.t)+'<br>'+esc((val(c,"Время")||"").split("·")[0].trim())+'</span>':"")+'</button>'}).join("")+'</div></div>'}
   else if(P.m==="error"){const okPick=chosen&&q.rows[q.pick].bad;
     body=pic(q.c,"")+'<div class="body"><h3 class="ttl">'+esc(q.c.t)+'</h3><div class="prompt" style="text-align:left;font-size:15px;color:var(--mute);margin:4px 0 0">'+(chosen?(okPick?"Ошибка найдена!":"Эта строка верная. Ошибка в красной"):"Одна строка неверна, нажми на неё")+'</div><div class="facts">'+q.rows.map((r,i)=>'<button class="erow'+(chosen?(r.bad?" no":i===q.pick?" ok":""):"")+'" data-i="'+i+'"'+(chosen?" disabled":"")+'><span class="lab">'+esc(r.l)+'</span><span class="val">'+esc(r.a)+(chosen&&r.bad?'<span class="fix">На самом деле: '+esc(r.right)+'</span>':"")+'</span></button>').join("")+'</div></div>'}
   const sb=chosen?'<button class="show" id="nx">'+(P.i+1<P.q.length?"Дальше":"Итог")+'</button>':P.m==="chrono"?'<button class="show" id="chk"'+(q.sel.length<4?" disabled":"")+'>Проверить</button>':P.m==="type"?'<button class="show" id="tchk">Проверить</button>':"";
   box.innerHTML=top+prog+'<div class="cardx">'+body+'</div><div class="sbar">'+sb+'</div>';
   bindX();
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(q.a!=null)return;q.a=+b.dataset.i;const right=q.c||q.t,got=q.opts[q.a];if(got===right)P.ok++;else noteMix(right.k,got.k);bump("p");renderP()});
-  box.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,p=q.sel.indexOf(i);if(p>=0)q.sel.splice(p,1);else if(q.sel.length<4)q.sel.push(i);renderP()});
+  box.querySelectorAll(".tile[data-p]").forEach(b=>b.onclick=()=>{if(q.pick!=null)return;q.pick=+b.dataset.p;const got=q.items[q.pick];if(got===q.t)P.ok++;else noteMix(q.t.k,got.k);bump("p");renderP()});
+  box.querySelectorAll(".tile[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,p=q.sel.indexOf(i);if(p>=0)q.sel.splice(p,1);else if(q.sel.length<4)q.sel.push(i);renderP()});
   box.querySelectorAll(".erow").forEach(b=>b.onclick=()=>{if(q.pick!=null)return;q.pick=+b.dataset.i;if(q.rows[q.pick].bad)P.ok++;bump("p");renderP()});
   const ck=$("#chk");if(ck)ck.onclick=()=>{const order=[...q.items].sort((a,b)=>a.y-b.y);q.done=true;q.right=order.every((c,j)=>q.items[q.sel[j]]===c);if(q.right)P.ok++;bump("p");renderP()};
   const nx=$("#nx");if(nx)nx.onclick=()=>{P.i++;renderP();scrollTo(0,0)};
@@ -802,7 +870,7 @@ function renderAll(){const o=opened(),ms=MODS.filter(m=>o.includes(m.id));if(cat
   if(catV==="time"){const ws=cs.filter(c=>typeof c.y==="number"&&!isTerm(c)).sort((a,b)=>a.y-b.y);let h="",last="";
     for(const c of ws){const e=epoch(c.y);if(e!==last){h+=(last?'</div>':'')+'<div class="tlg"><h3>'+e+'</h3>';last=e}h+=rowc(c,tparts(val(c,"Время")||"")[0])}
     g.className="tl";g.innerHTML=h?h+'</div>':'<p class="empty">Ничего не нашлось.</p>'}
-  else{g.className="grid";g.innerHTML=cs.map(c=>{const x=stat(c);return'<button class="it" data-k="'+c.k+'"><div class="th">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':esc(c.q||c.t))+'</div><b>'+esc(c.t)+'</b><span class="chip '+x[1]+'">'+x[0]+'</span></button>'}).join("")||'<p class="empty" style="grid-column:1/-1">Ничего не нашлось.</p>'}
+  else{g.className="grid";g.innerHTML=cs.map(c=>{const x=stat(c);return'<button class="it" data-k="'+c.k+'"><div class="th">'+(c.img?im(c.img,1,"",1):esc(c.q||c.t))+'</div><b>'+esc(c.t)+'</b><span class="chip '+x[1]+'">'+x[0]+'</span></button>'}).join("")||'<p class="empty" style="grid-column:1/-1">Ничего не нашлось.</p>'}
   g.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>openSheet(b.dataset.k))}
 function openSheet(k){const c=card(k);if(!c)return;$("#sheetBody").innerHTML='<div class="cardx">'+pic(c,esc(modName(c.m)))+'<div class="body">'+backHtml(c,[])+'</div></div>';$("#sheet").hidden=false;$("#sheet").firstElementChild.scrollTop=0}
 $("#closeSheet").onclick=()=>{$("#sheet").hidden=true};$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").hidden=true};
@@ -817,12 +885,14 @@ function renderFire(){const f=fireInfo(),d=Math.min(done(today()),GOAL),now=Date
 function renderHome(){if(LIVE)livePill();const now=Date.now(),cs=active(),L=lists(now),d=dueCount();
   $("#hiT").textContent=LIVE&&ME&&ME.name?"Привет, "+String(ME.name).split(" ")[0]+"!":"Привет!";
   const dls=opened().filter(id=>S.tut.dl[id]).map(id=>[S.tut.dl[id],id]).sort();
-  $("#heroSm").textContent=dls.length?"Срок от репетитора: «"+modName(dls[0][1])+"» к "+fmtDate(dls[0][0]):"Сегодня";
+  const gi=goalInfo();
+  $("#heroSm").textContent=gi&&gi.days>=0?(/своя цель|^Цель$/.test(gi.n)?"До цели ":"До «"+goalShort(gi.n)+"» ")+gi.days+" "+plural(gi.days,"день","дня","дней"):dls.length?"Срок от репетитора: «"+modName(dls[0][1])+"» к "+fmtDate(dls[0][0]):"Сегодня";
+  $("#goalW").hidden=!!gi;$("#medW").innerHTML=medals();$("#colN").textContent=Object.keys(S.badges||{}).filter(id=>opened().includes(id)).length+" из "+opened().length;
   if(d){$("#todayN").textContent=d;$("#todayU").textContent=plural(d,"карточка","карточки","карточек");
     $("#todayS").textContent="≈ "+Math.max(1,Math.round(d*.4))+" мин"+(L.nw.length?", из них "+L.nw.length+" "+plural(L.nw.length,"новая","новые","новых"):", только повторение");$("#todayGo").textContent="Учить"}
   else{const tom=cs.filter(c=>{const s=st(c.k);return s&&s.s==="review"&&s.due<=dayDue(1,now)}).length;
     $("#todayN").textContent="0";$("#todayU").textContent="на сегодня всё";$("#todayS").textContent="Завтра на повтор: "+tom+". Можно потренироваться в практике";$("#todayGo").textContent="В практику"}
-  $("#goLearn").dataset.to=d?"learn":"practice";
+  $("#goLearn").dataset.to=d?"learn":"practice";if(d){const f=next();if(f&&f.img)prefetch(f.img)}
   renderFire();
   const lr=learned(cs);$("#lrnN").textContent=lr;$("#lrnT").textContent="из "+cs.length+" "+plural(cs.length,"карточки","карточек","карточек")+" выучено";$("#lrnI").style.width=(cs.length?100*lr/cs.length:0)+"%";
   const o=opened(),on=S.settings.mods.filter(id=>o.includes(id)).length;
@@ -833,7 +903,7 @@ function renderHome(){if(LIVE)livePill();const now=Date.now(),cs=active(),L=list
   $("#mods").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{catF=b.dataset.open;catV="grid";nav("all")});
   const hard=cs.filter(isHard).sort((a,b)=>st(b.k).lapses-st(a.k).lapses);
   $("#hardW").hidden=!hard.length;
-  $("#hard").innerHTML=hard.slice(0,12).map(c=>'<button class="hc" data-k="'+c.k+'">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':'<span class="q">'+esc(c.q||c.t)+'</span>')+'<b>'+esc(c.t)+'</b></button>').join("");
+  $("#hard").innerHTML=hard.slice(0,12).map(c=>'<button class="hc" data-k="'+c.k+'">'+(c.img?im(c.img,1,"",1):'<span class="q">'+esc(c.q||c.t)+'</span>')+'<b>'+esc(c.t)+'</b></button>').join("");
   $("#hard").querySelectorAll(".hc").forEach(b=>b.onclick=()=>openSheet(b.dataset.k));
   const soon=MODS.filter(m=>!has(m.id));$("#soonW").hidden=LIVE||!soon.length;
   $("#soon").innerHTML='<b>Ещё '+soon.length+' '+plural(soon.length,"модуль","модуля","модулей")+' в полной версии</b>'+esc(soon.map(m=>m.name).join(", "))}
@@ -887,13 +957,14 @@ const DECK=["nefertiti","discobolus","ishtar","tut","venus-milo","sphinx","bull-
 let stT=null,stI=0,stBuilt=false;
 function renderStart(){const stage=$("#stage"),rm=RM();
   if(!stBuilt){const ds=DECK.map(card).filter(c=>c&&c.img);
-    stage.innerHTML=ds.map(c=>'<div class="sc p3"><div class="face"><img src="'+c.img+'" alt=""><span class="lb">Что это?</span></div><div class="face b"><b>'+esc(c.t)+'</b><span>'+esc(tparts(val(c,"Время")||"")[0])+'</span><span>'+esc(val(c,"Место")||"")+'</span></div></div>').join("")+'<span class="stamp">Знаю</span><span class="hand"></span>';
-    const th=IMG.filter(c=>c.m==="m01"||c.m==="m02").slice(0,16).map(c=>'<img src="'+c.img+'" alt="" loading="lazy">').join("");$("#mtrack").innerHTML=th+th;
+    stage.innerHTML=ds.map(c=>'<div class="sc p3"><div class="face"><img data-src="'+wsrc(c.img)+'" data-f="'+c.img+'" onerror="this.onerror=null;this.src=this.dataset.f" alt="" decoding="async"><span class="lb">Что это?</span></div><div class="face b"><b>'+esc(c.t)+'</b><span>'+esc(tparts(val(c,"Время")||"")[0])+'</span><span>'+esc(val(c,"Место")||"")+'</span></div></div>').join("")+'<span class="stamp">Знаю</span><span class="hand"></span>';
+    const th=IMG.filter(c=>c.m==="m01"||c.m==="m02").slice(0,16).map(c=>im(c.img,1,"",1)).join("");$("#mtrack").innerHTML=th+th;
     const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);const n=e.target.querySelector("[data-count]");if(n)countUp(n)}),{threshold:.2}):null;
     document.querySelectorAll("#v-start .rv").forEach((el,i)=>{el.style.transitionDelay=Math.min(i,4)*70+"ms";if(io&&!rm)io.observe(el);else el.classList.add("in")});
     stBuilt=true}
   layDeck();clearTimeout(stT);if(!rm)stT=setTimeout(stepDeck,1300)}
-function layDeck(){const els=[...document.querySelectorAll("#stage .sc")],n=els.length;els.forEach((el,j)=>{const pos=(j-stI+n)%n;el.className="sc p"+Math.min(pos,3)})}
+function layDeck(){const els=[...document.querySelectorAll("#stage .sc")],n=els.length;els.forEach((el,j)=>{const pos=(j-stI+n)%n;el.className="sc p"+Math.min(pos,3);
+  if(pos<=3){const i=el.querySelector("img[data-src]");if(i){i.src=i.dataset.src;i.removeAttribute("data-src")}}})}
 function stepDeck(){if(view!=="start"||document.hidden){stT=setTimeout(stepDeck,1500);return}
   const els=[...document.querySelectorAll("#stage .sc")];if(!els.length)return;const top=els[stI%els.length],hand=$("#stage .hand"),stamp=$("#stage .stamp");
   hand.className="hand";void hand.offsetWidth;hand.className="hand tap";top.classList.add("flip");
@@ -905,6 +976,12 @@ function countUp(el){const to=+el.dataset.count,t0=performance.now(),d=1100;cons
 /* ---------- профиль ---------- */
 function applyTheme(t){const r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme;
   try{t==="light"||t==="dark"?localStorage.setItem("art-theme",t):localStorage.removeItem("art-theme")}catch(e){}}
+function goalHtml(){const g=S.settings.goal||{},gi=goalInfo(),auto=S.settings.auto!==false;
+  return'<div class="h"><h2>Цель</h2></div><div class="sets"><div class="gform"><select class="date" id="gName" aria-label="Олимпиада или экзамен"><option value="">Выбери олимпиаду или экзамен</option>'+GOALS.map(n=>'<option'+(g.n===n?" selected":"")+'>'+esc(n)+'</option>').join("")+'</select>'
+   +'<label class="dl">Дата <input type="date" class="date" id="gDate" min="'+isoToday()+'" value="'+esc(g.d||"")+'"></label></div>'
+   +(gi?(gi.days>0?'<div class="gplan"><b>'+gi.rec+' '+plural(gi.rec,"новая карточка","новые карточки","новых карточек")+' в день</b>До цели '+gi.days+' '+plural(gi.days,"день","дня","дней")+', не выучено '+gi.newLeft+'. Последнюю неделю оставь на повторение.</div>':'<div class="gplan">Дата цели прошла. Выбери новую.</div>')
+     +'<div class="swrow"><span>Подстраивать новые карточки под цель</span><button class="sw" id="gAuto" role="switch" aria-checked="'+auto+'" aria-label="Подстраивать новые карточки под цель"></button></div>'
+     +'<button class="skip" id="gClear" style="text-align:left;padding-left:0">Убрать цель</button>':'')+'</div>'}
 function statHtml(){const fr=FL.map(l=>{const r=S.fields[l];return r&&r.n?{l,p:Math.round(100*r.ok/r.n)}:null}).filter(Boolean),mx=topMix(S.mix,4);
   return'<div class="h"><h2>Статистика</h2></div>'+(fr.length||mx.length?'<div class="box" style="margin-bottom:4px">'+(fr.length?fr.map(x=>bar(x.l,x.p)).join("")+'<p>Доля верных ответов в «Напиши ответ» и в карточках, когда спрашивается только название. Это видит и репетитор.</p>':"")
     +(mx.length?'<ul class="mixl" style="margin-top:'+(fr.length?14:0)+'px">'+mx.map(([a,b,n])=>'<li><b>'+esc(card(a).t)+' и '+esc(card(b).t)+'</b><span>Путаешь '+n+' '+plural(n,"раз","раза","раз")+'</span></li>').join("")+'</ul>':"")+'</div>'
@@ -918,16 +995,21 @@ function renderProfile(){const box=$("#prBox"),f=fireInfo();
    +'<div class="pcard"><span class="av">'+esc(String(name)[0]||"?")+'</span><div><b>'+esc(name)+'</b><span>'+esc(sub)+'</span></div></div>'+cab
    +'<div class="h"><h2>Оформление</h2></div><div class="sets" style="margin-bottom:26px"><div class="row"><b>Тема</b><div class="seg wide" id="thSeg">'
      +[["auto","Как в системе"],["light","Светлая"],["dark","Тёмная"]].map(([k,t])=>'<button data-t="'+k+'" aria-pressed="'+(th===k)+'">'+t+'</button>').join("")+'</div></div></div>'
+   +goalHtml()+'<div class="h"><h2>Коллекция</h2></div><div class="box">'+medals()+'<p>Значок выдаётся, когда все карточки модуля выучены.</p></div>'
    +statHtml()
    +'<div class="h"><h2>Как учить</h2></div><div class="sets" style="margin-bottom:26px">'
      +'<div class="row"><b>Что спрашивать в карточках</b><div class="seg wide lay" data-lay></div><p>Начни с названий. Когда узнаёшь их уверенно, добавь время, потом место и автора.</p></div>'
-     +'<div class="row"><b>Новых карточек в день</b><div class="seg" id="perDay">'+[10,20,30,50].map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===S.settings.newPerDay)+'">'+n+'</button>').join("")+'</div><p>Карточка возвращается на повтор не реже раза в 30 дней. Огонёк загорается, когда за день набрано '+GOAL+' ответов в любом режиме.</p></div></div>'
+     +'<div class="row"><b>Новых карточек в день</b><div class="seg" id="perDay">'+[10,20,30,50].map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===S.settings.newPerDay&&!(goalInfo()&&S.settings.auto!==false))+'">'+n+'</button>').join("")+'</div><p>'+(goalInfo()&&S.settings.auto!==false?"Сейчас число считается по цели: "+perDay()+" в день. Нажми на число, чтобы задать вручную. ":"")+'Карточка возвращается на повтор не реже раза в 30 дней. Огонёк загорается, когда за день набрано '+GOAL+' ответов в любом режиме.</p></div></div>'
    +'<div class="h"><h2>Аккаунт</h2></div><div class="sets"><button class="danger" id="reset">Сбросить прогресс</button>'
      +(LIVE?'<button class="btn2" data-out style="display:block;margin-top:8px">Выйти из аккаунта</button>':'<button class="btn2" data-start style="display:block;margin-top:8px">Сменить роль в демо</button>')+'</div>'
    +'<p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a><br>© Насонова П. К., 2026. Все права защищены</p>';
   laySeg();
   box.querySelectorAll("#thSeg button").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.t);renderProfile()});
-  box.querySelectorAll("#perDay button").forEach(b=>b.onclick=()=>{S.settings.newPerDay=+b.dataset.n;cur=null;persist();renderProfile()});
+  box.querySelectorAll("#perDay button").forEach(b=>b.onclick=()=>{S.settings.newPerDay=+b.dataset.n;S.settings.auto=false;cur=null;persist();renderProfile()});
+  const saveGoal=()=>{const n=$("#gName").value,d=$("#gDate").value;S.settings.goal=n||d?{n:n||"Цель",d}:null;if(S.settings.auto===undefined)S.settings.auto=true;cur=null;persist();renderProfile()};
+  $("#gName").onchange=saveGoal;$("#gDate").onchange=saveGoal;
+  if($("#gAuto"))$("#gAuto").onclick=()=>{S.settings.auto=S.settings.auto===false;cur=null;persist();renderProfile()};
+  if($("#gClear"))$("#gClear").onclick=()=>{S.settings.goal=null;cur=null;persist();renderProfile()};
   let armed=false;const r=$("#reset");r.onclick=()=>{if(!armed){armed=true;r.textContent="Точно сбросить? Нажми ещё раз";setTimeout(()=>{armed=false;if(r.isConnected)r.textContent="Сбросить прогресс"},4000);return}
     const keep={settings:S.settings,role:S.role,tut:S.tut};S=Object.assign(blank(),keep);undo=[];cur=null;flipped=false;persist();toast("<span>Прогресс сброшен</span>");renderProfile()};
   const pc=$("#prCab");if(pc)pc.onclick=()=>nav(homeOf())}

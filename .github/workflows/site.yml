@@ -33,7 +33,12 @@ jobs:
       - name: Фото и подписи с Wikimedia Commons
         run: python tools/fetch_images.py
 
-      - name: Шрифты — свои копии вместо Google Fonts
+      - name: Лёгкие копии фото для телефона (webp)
+        run: |
+          pip install --quiet pillow
+          python tools/make_webp.py
+
+      - name: Шрифты: свои копии вместо Google Fonts
         run: python tools/fetch_fonts.py
 
       - name: Сохранить фото и шрифты в репозиторий
