@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тренажёр для понимания искусства</title>
+<script>try{var t=localStorage.getItem("art-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE soft, friendly study app, as in the person's references
@@ -43,8 +44,8 @@ h1,h2{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.08}
 .fp svg{width:20px;height:20px}
 .fp.off svg,.fire.off .flame svg{filter:grayscale(1);opacity:.35}
 section[hidden]{display:none}
-.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,420px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px light-dark(#5a3bb380,#000);z-index:5}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);min-height:52px;justify-content:center}
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(94vw,480px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px light-dark(#5a3bb380,#000);z-index:5}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);min-height:52px;justify-content:center}
 .nav svg{width:22px;height:22px}
 .nav button[aria-current=page]{background:var(--grad);color:#fff}
 .app.study~.nav,.app.bare~.nav{display:none}
@@ -61,6 +62,7 @@ section[hidden]{display:none}
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:30;background:var(--fire);color:#fff;font-weight:800;padding:10px 18px 10px 12px;border-radius:999px;box-shadow:0 16px 30px -12px #ff5e7e;transition:transform .35s;display:flex;align-items:center;gap:8px;width:max-content;max-width:92vw}
 .toast svg{width:24px;height:24px;filter:brightness(0) invert(1)}
 .toast.on{transform:translate(-50%,0)}
+.toast:not(.on){visibility:hidden;transition:transform .35s,visibility 0s .35s}
 </style>
 <style>
 /* заставка: надпись прописью и подмигивающий глаз */
@@ -131,7 +133,7 @@ section[hidden]{display:none}
   </div>
   <div class="feat">
     <div><i>1</i>Больше 400 карточек в 13 модулях: от Древнего Востока до XX века и отдельно русское искусство.</div>
-    <div><i>2</i>Ученик вспоминает название, время, место и автора. Тренажёр проверяет ответ и сам назначает повторение. Есть упражнения: узнать по фрагменту, расставить по времени, найти ошибку, термины.</div>
+    <div><i>2</i>Ученик листает карточки: смотрит на произведение, вспоминает ответ и переворачивает. Сначала только названия, потом время, место и автор. Повторения тренажёр назначает сам. В практике — написать ответ, расставить по времени, найти ошибку, термины.</div>
     <div><i>3</i>Репетитор подключает до 10 учеников по коду, открывает модули со сроками и видит, кто занимался и что путает. Отчёт для родителей — в одно нажатие.</div>
   </div>
   <p class="sample">Сейчас это показ: роль выбирается без входа, ученики в кабинете — пример. Открыты 2 модуля из 13: Древний Восток и Античность.</p>
@@ -223,14 +225,6 @@ section[hidden]{display:none}
   <div id="hard"></div>
   <div id="soonW"><div class="h"><h2>Скоро</h2></div>
   <div class="soon" id="soon"></div></div>
-  <div class="h"><h2>Настройки</h2></div>
-  <div class="sets">
-    <div style="font-weight:700;margin-bottom:10px">Новых карточек в день</div>
-    <div class="seg" id="perDay"><button data-n="10">10</button><button data-n="20">20</button><button data-n="30">30</button><button data-n="50">50</button></div>
-    <p>Интервал повторения не больше 30 дней, чтобы к экзамену всё оставалось свежим. Огонёк загорается, когда за день набрано 10 ответов в любом режиме.</p>
-    <button class="danger" id="reset">Сбросить прогресс</button>
-    <button class="btn2" id="logout" data-out hidden style="display:block;margin-top:8px">Выйти из аккаунта</button>
-  </div>
 </section>
 
 <style>
@@ -277,15 +271,62 @@ section[hidden]{display:none}
 .ga{color:var(--again)}.gh{color:var(--hard)}.gg{color:var(--good)}.ge{color:var(--easy)}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .keys{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+@media (hover:none){.kb{display:none}}
 .done{text-align:center;background:var(--card);border-radius:32px;padding:40px 20px;box-shadow:var(--sh)}
 .done .big{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff}
 .done h2{font-size:26px;margin-bottom:8px}.done p{color:var(--mute);margin:6px 0}
 .done .show{max-width:320px;margin-top:16px}
+/* карточка-перевёртыш */
+.layw{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.layw>span{font-size:13px;font-weight:700;color:var(--mute)}
+.seg.lay button{padding:8px 12px;font-size:13px;white-space:nowrap}
+.fc{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.fc.front{cursor:pointer}
+.fc img{-webkit-user-drag:none;pointer-events:none}
+.fc .ask{font-size:18px;font-weight:800;text-align:center;margin:2px 0 4px;text-wrap:balance}
+.fc .ask b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fc .tap{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--mute);font-weight:600;margin:6px 0 4px}
+.fc .tap svg{width:18px;height:18px}
+.fc.back .pic img{max-height:34vh}
+.fc.back .pic{min-height:0}
+.fc::after{position:absolute;top:22px;padding:6px 14px;border-radius:14px;border:3px solid;font-weight:800;font-size:20px;letter-spacing:.02em;opacity:var(--p,0);pointer-events:none;z-index:2;background:var(--card)}
+.fc[data-dir=yes]::after{content:"Знаю";right:22px;color:var(--good);transform:rotate(8deg)}
+.fc[data-dir=no]::after{content:"Не знаю";left:22px;color:var(--again);transform:rotate(-8deg)}
+.fr.q{background:light-dark(#f4efff,#2b1e3c);border-radius:12px;border-bottom-color:transparent;margin:2px 0;padding-left:8px;padding-right:8px}
+.fr.q .lab{color:var(--v)}
+.val small{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-top:2px}
+.more{margin-top:14px;border-radius:20px;background:var(--card2);padding:4px 16px}
+.more summary{cursor:pointer;font-weight:800;color:var(--v);font-size:14px;min-height:44px;display:flex;align-items:center;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.4px 2.4px 0;transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.more[open] summary::after{transform:rotate(-135deg)}
+.more ol{margin:0 0 10px;padding-left:20px}.more li{margin:4px 0;line-height:1.4}
+.more .fr:last-child{border-bottom:0}
+.blk.story{background:light-dark(#fff5ea,#33231a)}.blk.story h3{color:light-dark(#b4561b,#ffb27a)}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.yn .gb{min-height:60px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:column}
+.yn .gb small{margin:0}
+.tin .inp::placeholder{color:var(--mute);opacity:.75}
+.thint{font-size:13px;color:var(--mute);text-align:center;margin:10px 4px 0;line-height:1.4}
+.res{display:grid;gap:8px;margin-top:12px}
+.res .fr{border:0;border-radius:14px;padding:10px 12px}
+.res .ok{background:var(--okbg)}.res .no{background:var(--nobg)}
+.res .you{padding:0;background:none;display:block;margin-top:4px}
+.res .ok .you{color:var(--good)}.res .no .you{color:var(--again)}
+/* профиль */
+.pcard{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:16px;margin:6px 0 22px}
+.pcard .av{width:60px;height:60px;font-size:24px}
+.pcard b{display:block;font-size:20px;font-weight:800;line-height:1.2}.pcard>div>span{font-size:14px;color:var(--mute);font-weight:600}
+.sets .row{margin-bottom:18px}.sets .row:last-child{margin-bottom:0}
+.sets .row>b{display:block;font-weight:700;margin-bottom:10px}
+.sets .row p{margin:10px 0 0}
+.seg.wide{display:flex;width:100%}.seg.wide button{flex:1 1 auto;padding:8px 10px;white-space:nowrap;font-size:13px}
 </style>
 <section id="v-learn" hidden>
-  <div class="topbar"><button class="rb" data-home aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Учить</h2><button class="rb" id="undo" aria-label="Отменить последний ответ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button></div>
+  <div class="topbar"><button class="rb" data-home aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Учить</h2><button class="rb" id="undo" aria-label="Вернуть предыдущую карточку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button></div>
   <div class="progl"><span id="progT">Сегодня</span><span id="progN"></span></div>
   <div class="prog"><i id="progI" style="width:0"></i></div>
+  <div class="layw"><div class="seg lay" data-lay role="group" aria-label="Что спрашивать"></div></div>
   <div id="learnBox"></div>
 </section>
 
@@ -376,6 +417,7 @@ section[hidden]{display:none}
 .rep textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);min-height:96px;resize:vertical}
 .tip2{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0;min-height:1.4em}
 </style>
+<section id="v-profile" hidden><div id="prBox"></div></section>
 <section id="v-tutor" hidden><div id="tBox"></div></section>
 <style>
 .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:16px 0}
@@ -415,6 +457,7 @@ section[hidden]{display:none}
   <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="6" width="13" height="15" rx="3"/><path d="M8 3h9.5A3 3 0 0120.5 6v11"/></svg>Учить</button>
   <button data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>Практика</button>
   <button data-v="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Каталог</button>
+  <button data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>Профиль</button>
 </nav>
 
 <script>
@@ -431,12 +474,13 @@ const SWAP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const ICO=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 let TERMS=[];
 const MODES=[
+ {id:"type",t:"Напиши ответ",d:"Впиши название, потом время, место и автора",ic:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'},
  {id:"photo",t:"Узнай по фото",d:"Фото и четыре варианта названия",ic:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>'},
- {id:"frag",t:"По фрагменту",d:"Узнай произведение по детали",ic:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/>'},
  {id:"chrono",t:"Хронология",d:"Расставь от древнего к новому",ic:'<path d="M3 12h18M7 8v8M12 5v14M17 9v6"/>'},
  {id:"error",t:"Найди ошибку",d:"Одна строка в подписи неверна",ic:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>'},
  {id:"terms",t:"Термины",d:"Узнай термин по определению",ic:'<path d="M6 3.5h9l4 4V20.5H6z"/><path d="M9.5 11h6M9.5 15h6"/>'},
- {id:"cram",t:"Быстрый прогон",d:"Все карточки подряд, без расписания",ic:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'}];
+ {id:"cram",t:"Быстрый прогон",d:"Все карточки подряд, без расписания",ic:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'},
+ {id:"frag",t:"По фрагменту",d:"Узнай произведение по детали",ic:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/>'}];
 let KIDS=[
  {id:"anya",name:"Аня К.",g:"f",streak:12,today:true,last:"сегодня",learned:19,acc:{"Название":95,"Время":64,"Место":90,"Автор":88},late:false,act:[9,0,7,14,10,11,8,15,12,9,13,10,12,11],forget:["naramsin","hammurabi","sphinx"],mix:[["naramsin","hammurabi","Обе стелы найдены в Сузах — путает, какая аккадская, а какая вавилонская"]]},
  {id:"misha",name:"Миша Л.",g:"m",streak:3,today:true,last:"сегодня",learned:11,acc:{"Название":82,"Время":41,"Место":73,"Автор":60},late:false,act:[0,5,7,0,0,6,9,0,4,0,0,10,7,9],forget:["sphinx","khufu","scribe","lamassu","hatshepsut"],mix:[["khufu","sphinx","Сфинкса связывают с Хафрой, а пирамиду — с Хуфу; оба памятника — IV династия"],["lamassu","ishtar","Путает Ассирию и Вавилон"]]},
@@ -459,7 +503,7 @@ let S=blank();
 if(!LIVE)try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l&&l.v===1)S=Object.assign(blank(),l)}catch(e){}
 let CARDS=[],IMG=[],TOTAL=0,BASE=[];
 function setCards(list){CARDS=list;IMG=CARDS.filter(c=>c.img);TOTAL=CARDS.filter(c=>c.m==="m01").length;TERMS=CARDS.filter(c=>c.d).map(c=>({n:c.dn||c.t,d:c.d,k:c.k,m:c.m}));cur=null}
-let undo=[],view="start",shown=false,cur=null,typed={},cram={set:"all",q:[],i:0,shown:false,ok:0,n:0},P={m:null},tTimer=null;
+let undo=[],view="start",flipped=false,flying=false,cur=null,cram={set:"all",q:[],i:0,shown:false,ok:0,n:0},P={m:null},tTimer=null;
 function persist(){S.updated=Date.now();try{localStorage.setItem(LIVE&&ME?KEY+":"+ME.id:KEY,JSON.stringify(S))}catch(e){}if(LIVE)syncSoon()}
 const card=k=>CARDS.find(c=>c.k===k);
 const val=(c,l)=>{const f=c&&c.f.find(x=>x.l===l);return f?f.a:null};
@@ -502,17 +546,34 @@ function sched(s0,g,now){const s=s0?{...s0}:{s:"new",step:0,ivl:0,ease:2.5,reps:
   s.reps++;s.last=now;return s}
 function fmt(s,now){if(s.s!=="review"){const d=s.due-now;return d<MIN*1.5?"<1 мин":Math.round(d/MIN)+" мин"}return s.ivl+" д"}
 function grade(g){if(!cur)return;const now=Date.now(),k=cur.k,prev=st(k)?{...st(k)}:null,t=today();
-  undo.push({k,prev,day:dayKey(now),tp:{...t}});if(undo.length>30)undo.shift();
-  cur.f.forEach((x,i)=>{if(!x.ask||!FL.includes(x.l))return;const v=(typed[i]||"").trim();if(!v)return;const r=S.fields[x.l]||(S.fields[x.l]={ok:0,n:0});r.n++;if(hit(v,x.kw))r.ok++});
+  undo.push({k,prev,day:dayKey(now),tp:{...t},fp:JSON.stringify(S.fields||{})});if(undo.length>30)undo.shift();
+  const a=askFor(cur);if(a.length===1&&FL.includes(a[0])){const r=S.fields[a[0]]||(S.fields[a[0]]={ok:0,n:0});r.n++;if(g>=3)r.ok++}
   if(g===1)t.a++;
-  S.cards[k]=sched(prev,g,now);shown=false;typed={};bump(prev?"r":"n");renderLearn()}
-function undoLast(){const u=undo.pop();if(!u)return;if(u.prev)S.cards[u.k]=u.prev;else delete S.cards[u.k];S.days[u.day]=u.tp;
-  cur=card(u.k);shown=true;persist();renderLearn(true)}
+  S.cards[k]=sched(prev,g,now);flipped=false;cur=null;bump(prev?"r":"n");renderLearn()}
+function undoLast(){const u=undo.pop();if(!u)return;if(u.prev)S.cards[u.k]=u.prev;else delete S.cards[u.k];S.days[u.day]=u.tp;try{if(u.fp)S.fields=JSON.parse(u.fp)}catch(e){}
+  cur=card(u.k);flipped=true;persist();renderLearn(true)}
 const modName=id=>(MODS.find(x=>x.id===id)||{name:id}).name;
 function pic(c,tag){return '<div class="pic">'+(c.img?'<img src="'+c.img+'" alt="Произведение для узнавания">':'<div class="q">'+esc(c.q||c.t)+(c.noimg||c.d?'':'<small class="nf">фото появится после загрузки</small>')+'</div>')+(tag?'<span class="tag">'+tag+'</span>':"")+'</div>'}
 function ring(p,size,stroke,track,col){const r=(size-stroke)/2,C=2*Math.PI*r;return '<svg viewBox="0 0 '+size+' '+size+'" class="r"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="'+stroke+'"/>'+(p>0.005?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'"/>':"")+'</svg>'}
 const learned=cs=>cs.filter(c=>{const s=st(c.k);return s&&s.s==="review"}).length;
-function renderLearn(keep){const box=$("#learnBox");if(!keep||!cur)cur=next();
+/* слои: сначала названия, потом время, место и автор */
+const LAYERS=[["Название"],["Название","Время"],["Название","Время","Место","Автор"]];
+const LAY_T=["Название","+ время","+ место, автор"];
+const lay=()=>Math.min(3,Math.max(1,S.settings.layer||1));
+const LOW={"Название":"название","Время":"время","Место":"место","Автор":"автора"};
+const PH={"Название":"название произведения","Время":"век, период или год","Место":"страна или город","Автор":"фамилия автора"};
+function askFor(c){if(!c||c.d)return[];const a=c.f.filter(x=>x.ask).map(x=>x.l);
+  if(!c.img)return a.filter(l=>l!=="Название");
+  return LAYERS[lay()-1].filter(l=>a.includes(l))}
+function askText(c){if(c.d)return'Вспомни, <b>что это значит</b>';const a=askFor(c);if(!a.length)return'Вспомни, что знаешь';
+  const w=a.map(l=>LOW[l]||l.toLowerCase());return'Вспомни: <b>'+(w.length>1?w.slice(0,-1).join(", ")+" и "+w[w.length-1]:w[0])+'</b>'}
+function laySeg(){document.querySelectorAll("[data-lay]").forEach(el=>{el.innerHTML=LAY_T.map((t,i)=>'<button data-l="'+(i+1)+'" aria-pressed="'+(lay()===i+1)+'">'+t+'</button>').join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.settings.layer=+b.dataset.l;persist();laySeg();if(view==="learn")renderLearn(true);if(view==="practice"&&P.m==="type")renderP()})})}
+const tparts=a=>{a=String(a||"");const i=a.indexOf("·");return i<0?[a.trim(),""]:[a.slice(0,i).trim(),a.slice(i+1).trim()]};
+const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
+const TURN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
+function renderLearn(keep){const box=$("#learnBox");if(!keep||!cur){cur=next();flipped=false}
+  laySeg();
   const t=today(),doneN=t.n+t.r,left=dueCount();
   $("#progN").textContent=doneN+" из "+(doneN+left);$("#progI").style.width=(doneN+left?100*doneN/(doneN+left):100)+"%";$("#undo").disabled=!undo.length;
   if(!active().length){box.innerHTML='<div class="done"><h2>Модули закрыты</h2><p>Репетитор пока не открыл ни одного модуля.</p></div>';return}
@@ -520,26 +581,91 @@ function renderLearn(keep){const box=$("#learnBox");if(!keep||!cur)cur=next();
     box.innerHTML='<div class="done"><div class="big"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>На сегодня всё</h2><p>Сегодня: '+t.n+' новых и '+t.r+' повторений.</p><p>Завтра к повтору: '+tom+'.</p><button class="show" id="toPr">Перейти к практике</button></div>';
     $("#toPr").onclick=()=>nav("practice");return}
   const s=st(cur.k),now=Date.now(),tag=!s?"Новая":s.s==="review"?"Повтор":"Изучаю";
-  const asked=cur.f.map((x,i)=>[x,i]).filter(p=>p[0].ask&&!(p[0].l==="Название"&&!cur.img));
-  let body,score="",sug=0;
-  if(shown){body=ans(cur,true);const filled=asked.filter(p=>(typed[p[1]]||"").trim());
-    if(filled.length){const m=asked.filter(p=>hit(typed[p[1]],p[0].kw)).length;sug=m===asked.length?3:m*2>=asked.length?2:1;
-      score='<div class="score">Совпало '+m+' из '+asked.length+(m<asked.length?' · сверь жёлтые строки':'')+'</div>'}}
-  else body='<div class="prompt">'+(cur.img?"Что это? Заполни, что помнишь":"Ответь по пунктам")+'</div><div class="form">'+asked.map(p=>'<label class="fl"><span>'+esc(p[0].l)+'</span><input class="inp" data-i="'+p[1]+'" enterkeyhint="next" autocomplete="off" value="'+esc(typed[p[1]]||"")+'"></label>').join("")+'</div><button class="skip" id="skip">Не помню — показать ответ</button>';
-  const pv=[1,2,3,4].map(g=>fmt(sched(s,g,now),now)),nm=["Не помню","С трудом","Помню","Легко"],cl=["ga","gh","gg","ge"];
-  const sb=shown?score+'<div class="grades">'+[1,2,3,4].map(g=>'<button class="gb '+cl[g-1]+(sug===g?" sug":"")+'" data-g="'+g+'">'+nm[g-1]+'<small>'+pv[g-1]+'</small>'+(sug===g?'<span class="tip">совет</span>':'')+'</button>').join("")+'</div>':'<button class="show" id="show">Проверить</button>';
-  box.innerHTML='<div class="cardx">'+pic(cur,tag+" · "+esc(modName(cur.m)))+'<div class="body">'+body+'</div></div><div class="sbar">'+sb+'<div class="keys">'+(shown?"1–4 — оценка":"Enter — следующее поле")+'</div></div>';
-  const ins=[...box.querySelectorAll(".inp")];
-  ins.forEach((el,j)=>{el.oninput=e=>{typed[el.dataset.i]=e.target.value};el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(ins[j+1])ins[j+1].focus();else reveal()}}});
-  const sh=$("#show");if(sh)sh.onclick=reveal;const sk=$("#skip");if(sk)sk.onclick=reveal;
-  box.querySelectorAll(".gb").forEach(b=>b.onclick=()=>grade(+b.dataset.g))}
-function reveal(){shown=true;renderLearn(true);scrollTo({top:0,behavior:"smooth"})}
+  if(!flipped){
+    box.innerHTML='<div class="cardx fc front" id="fc" role="button" tabindex="0" aria-label="Перевернуть карточку">'+pic(cur,tag+" · "+esc(modName(cur.m)))+'<div class="body"><div class="ask">'+askText(cur)+'</div><div class="tap">'+TURN+(s?"Ответь про себя и нажми на карточку":"Новая карточка: нажми и запомни ответ")+'</div></div></div>'
+      +'<div class="sbar"><button class="show" id="flip">Показать ответ</button><div class="keys kb">Пробел — перевернуть</div></div>';
+    $("#fc").onclick=flip;$("#flip").onclick=flip;return}
+  const pv=g=>fmt(sched(s,g,now),now);
+  box.innerHTML='<div class="cardx fc back" id="fc">'+pic(cur,tag)+'<div class="body">'+backHtml(cur,askFor(cur))+'</div></div>'
+    +'<div class="sbar"><div class="yn"><button class="gb ga" data-g="1">Не знаю<small>снова через '+pv(1)+'</small></button><button class="gb gg" data-g="3">Знаю<small>снова через '+pv(3)+'</small></button></div><div class="keys">Свайп: влево — не знаю, вправо — знаю</div></div>';
+  box.querySelectorAll(".yn .gb").forEach(b=>b.onclick=()=>fly(b.dataset.g==="3"));
+  swipe($("#fc"),fly)}
+function flip(){if(!cur||flipped)return;flipped=true;renderLearn(true);scrollTo({top:0});const el=$("#fc");
+  if(el&&el.animate&&!RM())el.animate([{transform:"perspective(1000px) rotateY(75deg)",opacity:.35},{transform:"none",opacity:1}],{duration:260,easing:"ease-out"})}
+function fly(yes){if(flying||!cur||!flipped)return;const el=$("#fc"),g=yes?3:1;
+  if(!el||!el.animate||RM()){grade(g);return}
+  flying=true;el.dataset.dir=yes?"yes":"no";el.style.setProperty("--p",1);
+  const an=el.animate([{transform:el.style.transform||"none"},{transform:"translateX("+(yes?110:-110)+"vw) rotate("+(yes?14:-14)+"deg)"}],{duration:280,easing:"ease-in",fill:"forwards"});
+  an.onfinish=()=>{flying=false;grade(g)}}
+function swipe(el,cb){if(!el)return;let id=null,x0=0,y0=0,dx=0,drag=false;el.ondragstart=e=>e.preventDefault();
+  el.addEventListener("pointerdown",e=>{if(flying||e.button>0||e.target.closest("a,button,summary"))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;dx=0;drag=false});
+  el.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+    if(!drag){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(Math.abs(dx)<14)return;drag=true;try{el.setPointerCapture(id)}catch(_){}}
+    el.style.transform="translateX("+dx+"px) rotate("+(dx/24).toFixed(2)+"deg)";el.dataset.dir=dx>0?"yes":"no";el.style.setProperty("--p",Math.min(1,Math.abs(dx)/90).toFixed(2))});
+  const end=e=>{if(e.pointerId!==id)return;id=null;if(!drag)return;drag=false;
+    if(e.type==="pointerup"&&Math.abs(dx)>=90)cb(dx>0);
+    else{el.style.transition="transform .2s";el.style.transform="";el.style.setProperty("--p",0);setTimeout(()=>{el.style.transition="";delete el.dataset.dir},220)}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)}
+
+/* обратная сторона карточки: главное сверху, подробности свёрнуты */
+function backHtml(c,asked){asked=asked||[];
+  const row=(l,a)=>{const [m,sub]=(l==="Время"||l==="Когда")?tparts(a):[a,""];return'<div class="fr'+(asked.includes(l)?" q":"")+'"><span class="lab">'+esc(l)+'</span><div class="val">'+esc(m)+(sub?'<small>'+esc(sub)+'</small>':"")+'</div></div>'};
+  const work=c.f.some(x=>x.l==="Название"),MAIN=["Автор","Время","Место"];
+  const main=work?MAIN.map(l=>c.f.find(x=>x.l===l)).filter(Boolean):c.f;
+  const rest=work?c.f.filter(x=>x.l!=="Название"&&!MAIN.includes(x.l)):[];
+  const how=c.how||[];
+  return'<h3 class="ttl">'+esc(c.t)+'</h3>'
+   +'<div class="facts">'+main.map(x=>row(x.l,x.a)).join("")+'</div>'
+   +(c.story?'<div class="blk story"><h3>Сюжет и зачем создано</h3><p>'+esc(c.story)+'</p></div>':"")
+   +(how.length?'<div class="blk"><h3>Как узнать</h3><ol>'+how.slice(0,2).map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol></div>':"")
+   +(c.why?'<div class="blk"><h3>Почему важно</h3><p>'+esc(c.why)+'</p></div>':"")
+   +(how.length>2||rest.length?'<details class="more"><summary>Подробнее</summary>'+(how.length>2?'<ol start="3">'+how.slice(2).map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol>':"")+(rest.length?'<div class="facts" style="margin:0;border-top:0">'+rest.map(x=>row(x.l,x.a)).join("")+'</div>':"")+'</details>':"")
+   +(c.credit?'<p class="cred">Фото: '+esc(c.credit.author||"автор не указан")+' · <a href="'+esc(c.credit.url)+'" target="_blank" rel="noopener">'+esc(c.credit.license)+'</a></p>':"")}
+
+/* проверка ответов: опечатка в одну букву прощается только в длинных словах, общие слова вроде «статуя» не засчитываются */
 const norm=v=>String(v||"").toLowerCase().replace(/ё/g,"е").replace(/[«»"'().,;:!?–—\-\/]/g," ").replace(/\s+/g," ").trim();
-function hit(v,kw){const t=norm(v);if(!t||!kw||!kw.length)return false;const w=t.split(" ");return kw.some(k=>{k=norm(k);return k.includes(" ")?t.includes(k):w.some(x=>x.startsWith(k))})}
-function ans(c,withTyped){const you=i=>{const x=c.f[i];if(!withTyped||!x.ask)return"";const v=(typed[i]||"").trim();if(!v)return'<div class="you no">не заполнено</div>';const h=hit(v,x.kw);return'<div class="you '+(h?"ok":"chk")+'">'+(h?"✓ ":"твой ответ: ")+esc(v)+'</div>'};
-  const ni=c.img?c.f.findIndex(x=>x.l==="Название"):-1;
-  return'<h3 class="ttl">'+esc(c.t)+'</h3>'+(ni>=0?you(ni):"")+'<div class="facts">'+c.f.map((x,i)=>i===ni?"":'<div class="fr"><span class="lab">'+esc(x.l)+'</span><div><div class="val">'+esc(x.a)+'</div>'+you(i)+'</div></div>').join("")+'</div>'
-   +'<div class="blk"><h3>Как узнать</h3><ol>'+c.how.map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol></div>'+(c.why?'<div class="blk"><h3>Почему важно</h3><p>'+esc(c.why)+'</p></div>':"")+(c.credit?'<p class="cred">Фото: '+esc(c.credit.author||"автор не указан")+' · <a href="'+esc(c.credit.url)+'" target="_blank" rel="noopener">'+esc(c.credit.license)+'</a></p>':"")}
+const ROM={i:1,v:5,x:10,l:50,c:100,m:1000};
+function roman(s){if(!/^[ivxlcm]+$/.test(s))return null;let n=0;for(let i=0;i<s.length;i++){const a=ROM[s[i]],b=ROM[s[i+1]]||0;n+=a<b?-a:a}return n>0&&n<40?n:null}
+function near1(a,b){if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0,j=0,d=0;
+  while(i<la&&j<lb){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(la>lb)i++;else if(lb>la)j++;else{i++;j++}}return d+(la-i)+(lb-j)<=1}
+function wordHit(w,k){if(/^\d+$/.test(k)||roman(k)!=null)return w===k;
+  if(k.length<=3)return w===k||(w.startsWith(k)&&w.length<=k.length+1);
+  if(w.startsWith(k))return true;
+  if(k.length>=6)for(const d of[-1,0,1])if(w.length>=k.length+d&&near1(w.slice(0,k.length+d),k))return true;
+  return false}
+const kwHit=(t,w,k)=>k.includes(" ")?(" "+t).includes(" "+k):w.some(x=>wordHit(x,k));
+function hit(v,kw){const t=norm(v);if(!t||!kw||!kw.length)return false;const w=t.split(" ");return kw.some(k=>{k=norm(k);return!!k&&kwHit(t,w,k)})}
+const GEN=["алтар","стел","колонн","стату","вилл","маск","фреск","храм","игр","лев","львов","львиц","конн","порт","прим","мира","воин","кора","цариц","дочер","колосс","охот","бык","афродит","венер","собор","церк","дворец","капелл","мадонн","портрет","автопортрет","икон","богоматер","пирамид","ворот","зал","гробниц","бюст","рельеф","фигур","статуэт"];
+function nameHit(v,kw){const t=norm(v);if(!t||!kw||!kw.length)return false;const w=t.split(" ");let g=0;
+  for(const k0 of kw){const k=norm(k0);if(!k||!kwHit(t,w,k))continue;if(GEN.includes(k))g++;else return true}
+  return g>=2}
+function units(s){const w=norm(s).split(" "),out=[];
+  for(let i=0;i<w.length;i++){const x=w[i],nx=w[i+1]||"",r=roman(x),n=/^\d{1,4}$/.test(x)?+x:r;if(!n)continue;
+    if(/^динас/.test(nx))continue;
+    if(/^тыс/.test(nx))out.push(["k",n]);
+    else if(/^(в|вв|век\S*|столет\S*)$/.test(nx)||r!=null||n<=21)out.push(["c",n]);
+    else out.push(["y",n])}
+  return out}
+function era(s){const t=" "+norm(s)+" ";if(/ до н ?э | до нашей | дн э | bc /.test(t))return-1;if(/ н э | нашей эры | ad /.test(t))return 1;return 0}
+function urange(us,sg){let lo=Infinity,hi=-Infinity;for(const[k,n]of us){let a,b;
+    if(k==="y"){a=b=n}else if(k==="c"){a=(n-1)*100+1;b=n*100}else{a=(n-1)*1000+1;b=n*1000}
+    if(sg<0){const z=a;a=-b;b=-z}lo=Math.min(lo,a);hi=Math.max(hi,b)}
+  return lo<=hi?[lo,hi]:null}
+function cardSpan(c,x){const a=tparts(x.a)[0];let r=urange(units(a),era(a)||(c.y<0?-1:1));
+  if(typeof c.y==="number")r=r?[Math.min(r[0],c.y),Math.max(r[1],c.y)]:[c.y,c.y];return r}
+const dyn=s=>norm(s).replace(/\b([ivxlc]+) (?=динас)/g,(m,r)=>(roman(r)||r)+" ");
+const TGEN=["царст","период","династ","эпох","культур","век","годы"];
+const dynN=s=>[...dyn(s).matchAll(/(\d+) динас/g)].map(m=>m[1]);
+function timeHit(v,c,x){const us=units(v),cs=cardSpan(c,x),ud=dynN(v);
+  if(ud.length){const cd=dynN(x.a);if(cd.length)return ud.every(n=>cd.includes(n))}
+  if(us.length&&cs){const r=urange(us,era(v)||(cs[1]<0||(cs[0]<0&&c.y<0)?-1:1)),yrs=us.every(u=>u[0]==="y"),mid=(cs[0]+cs[1])/2;
+    const tol=yrs?(mid<=-2000?150:mid<0?75:mid<1000?50:mid<1700?15:10):(cs[1]-cs[0]<50?(mid<0?25:10):0);
+    return r[1]>=cs[0]-tol&&r[0]<=cs[1]+tol&&r[1]-r[0]<=Math.max(300,2*(cs[1]-cs[0]))}
+  const t=dyn(v),w=t.split(" ");if(!t)return false;
+  return(x.kw||[]).some(k0=>{const k=dyn(k0);if(!k)return false;if(k.includes(" "))return(" "+t).includes(" "+k);
+    if(/^\d+$/.test(k)||roman(k)!=null||k.length<4||TGEN.includes(k))return false;return w.some(z=>wordHit(z,k))})}
+function fieldHit(c,l,v){const x=c.f.find(y=>y.l===l);if(!x||!String(v||"").trim())return false;
+  if(l==="Время"||l==="Когда")return timeHit(v,c,x);if(l==="Название")return nameHit(v,x.kw);return hit(v,x.kw)}
 
 /* ---------- практика ---------- */
 const isHard=c=>{const s=st(c.k);return !!s&&(s.lapses>=2||s.ease<=2.1||s.s==="relearn")};
@@ -553,6 +679,7 @@ function mkErr(c,pl){const ys=pl.map(x=>x.y),dmin=Math.max(25,(Math.max(...ys)-M
     const w=rows.find(x=>x.l===kind);w.right=w.a;w.a=val(src,kind);w.bad=true;return{c,rows,pick:null}}
   return null}
 function build(m){const pl=pool();
+  if(m==="type")return shuf(pl.filter(c=>!c.d&&c.f.some(x=>x.l==="Название"&&x.ask))).slice(0,8).map(c=>({c,typed:{},done:false,res:null}));
   if(m==="photo"||m==="frag")return shuf(pl).slice(0,8).map(c=>({c,a:null,opts:shuf([c,...shuf(pl.filter(x=>x!==c)).slice(0,3)]),fx:(FOCUS[c.k]||[50,50])[0]+Math.random()*12-6,fy:(FOCUS[c.k]||[50,50])[1]+Math.random()*10-5}));
   if(m==="terms"){const ak=new Set(active().map(c=>c.k)),tp=TERMS.filter(t=>ak.has(t.k));return shuf(tp).slice(0,8).map(t=>({t,a:null,opts:shuf([t,...shuf(TERMS.filter(x=>x!==t&&x.m===t.m)).concat(shuf(TERMS.filter(x=>x.m!==t.m))).slice(0,3)])}))}
   if(m==="chrono"){const ys0=pl.map(c=>c.y),gap=Math.max(5,Math.round((Math.max(...ys0)-Math.min(...ys0))/7)),out=[];for(let r=0;r<4;r++){let set=[];for(let i=0;i<300;i++){set=shuf(pl).slice(0,4);const ys=set.map(c=>c.y).sort((a,b)=>a-b);if(ys.every((y,j)=>j===0||y-ys[j-1]>=gap))break}out.push({items:set,sel:[],done:false})}return out}
@@ -564,7 +691,7 @@ function renderP(){const box=$("#pBox"),app=$("#app");
   if(!P.m){if(view==="practice")app.classList.remove("study");const f=fireInfo(),d=Math.min(done(today()),GOAL),n=pool().length;
     box.innerHTML='<div class="topbar"><span style="width:46px"></span><h2>Практика</h2><span class="fp'+(f.met?"":" off")+'">'+FLAME+f.s+'</span></div><p class="sample" style="margin-top:0">Каждый ответ идёт в цель дня: '+d+' из '+GOAL+'</p>'
       +(!active().length?'<p class="empty">Репетитор пока не открыл модули — практика появится, когда откроет.</p>':'<div class="modes">'+MODES.map(m=>'<button class="mode" data-m="'+m.id+'"><span class="g">'+ICO(m.ic)+'</span><b>'+m.t+'</b><span>'+m.d+'</span></button>').join("")+'</div>');
-    box.querySelectorAll(".mode").forEach(b=>b.onclick=()=>startMode(b.dataset.m));if(n<4)box.querySelectorAll(".mode").forEach(b=>{if(["photo","frag","chrono","error"].includes(b.dataset.m))b.disabled=true});return}
+    box.querySelectorAll(".mode").forEach(b=>b.onclick=()=>startMode(b.dataset.m));box.querySelectorAll(".mode").forEach(b=>{if((n<4&&["photo","frag","chrono","error"].includes(b.dataset.m))||(!n&&b.dataset.m==="type"))b.disabled=true});return}
   if(view==="practice")app.classList.add("study");
   const M=MODES.find(x=>x.id===P.m);
   const top='<div class="topbar"><button class="rb" id="pX" aria-label="Закрыть">'+XSVG+'</button><h2>'+M.t+'</h2><span class="rb" style="font-size:13px;font-weight:800" id="pS">'+(P.m==="cram"?cram.ok+"/"+cram.n:P.ok+"/"+P.q.length)+'</span></div>';
@@ -574,10 +701,14 @@ function renderP(){const box=$("#pBox"),app=$("#app");
   if(P.i>=P.q.length){const r=P.ok,n=P.q.length;
     box.innerHTML=top+'<div class="done"><div class="big"><b style="font-size:26px">'+r+'/'+n+'</b></div><h2>'+(r===n?"Идеально!":r*2>=n?"Хороший результат":"Есть что повторить")+'</h2><p>Верно '+r+' из '+n+'</p><button class="show" id="again">Ещё раз</button><button class="skip" id="hub">Все задания</button></div>';
     bindX();$("#again").onclick=()=>startMode(P.m);$("#hub").onclick=()=>{P={m:null};renderP()};return}
-  const q=P.q[P.i],chosen=P.m==="chrono"?q.done:P.m==="error"?q.pick!=null:q.a!=null;
-  const prog='<div class="progl"><span>Задание '+(P.i+1)+' из '+P.q.length+'</span><span>верно: '+P.ok+'</span></div><div class="prog"><i style="width:'+(100*P.i/P.q.length)+'%"></i></div>';
+  const q=P.q[P.i],chosen=P.m==="chrono"||P.m==="type"?q.done:P.m==="error"?q.pick!=null:q.a!=null;
+  const prog='<div class="progl"><span>Задание '+(P.i+1)+' из '+P.q.length+'</span><span>верно: '+P.ok+'</span></div><div class="prog"><i style="width:'+(100*P.i/P.q.length)+'%"></i></div>'+(P.m==="type"?'<div class="layw" style="margin-top:12px"><div class="seg lay" data-lay role="group" aria-label="Что спрашивать"></div></div>':"");
   let body="";
-  if(P.m==="photo"||P.m==="frag"||P.m==="terms"){const right=q.c||q.t;
+  if(P.m==="type"){const c=q.c,a=askFor(c);
+    if(!q.done)body=pic(c,"")+'<div class="body"><div class="prompt">Что это? Напиши, что помнишь</div><div class="form tin">'+a.map(l=>'<label class="fl"><span>'+esc(l)+'</span><input class="inp" data-l="'+esc(l)+'" enterkeyhint="next" autocomplete="off" spellcheck="false" placeholder="'+esc(PH[l]||"")+'" value="'+esc(q.typed[l]||"")+'"></label>').join("")+'</div><p class="thint">Хватит главного: века или периода, страны или города, фамилии автора. Дословно писать не нужно</p></div>';
+    else body=pic(c,"")+'<div class="body"><div class="res" style="margin-top:0">'+q.res.map(r=>'<div class="fr '+(r.ok?"ok":"no")+'"><span class="lab">'+esc(r.l)+'</span><div><div class="val">'+esc(r.l==="Время"?tparts(r.a)[0]:r.a)+'</div><span class="you">'+(r.v?(r.ok?"✓ ":"твой ответ: ")+esc(r.v):"не заполнено")+'</span></div></div>').join("")+'</div>'
+      +(c.how&&c.how.length?'<div class="blk"><h3>Как узнать</h3><ol>'+c.how.slice(0,2).map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol></div>':"")+'</div>'}
+  else if(P.m==="photo"||P.m==="frag"||P.m==="terms"){const right=q.c||q.t;
     const media=P.m==="terms"?'<div class="pic"><div class="q" style="font-size:clamp(19px,4.8vw,23px)">'+esc(q.t.d)+'</div></div>':(P.m==="frag"&&!chosen)?'<div class="frag" role="img" aria-label="Фрагмент произведения" style="background-image:url('+q.c.img+');background-position:'+q.fx.toFixed(0)+'% '+q.fy.toFixed(0)+'%"></div>':pic(q.c,"");
     body=media+'<div class="body"><div class="prompt">'+(P.m==="terms"?"Какой это термин?":P.m==="frag"?"Чья это деталь?":"Что это?")+'</div><div class="opts">'+q.opts.map((o,i)=>'<button class="opt'+(chosen?(o===right?" ok":i===q.a?" no":""):"")+'" data-i="'+i+'"'+(chosen?" disabled":"")+'>'+esc(o.t||o.n)+'</button>').join("")+'</div>'
       +(chosen?(P.m==="terms"?'<div class="blk"><h3>Как узнать</h3><ol>'+card(q.t.k).how.map(h=>'<li>'+esc(h)+'</li>').join("")+'</ol></div>':info(q.c)):"")+'</div>'}
@@ -587,21 +718,27 @@ function renderP(){const box=$("#pBox"),app=$("#app");
       return'<button class="tile'+cls+'" data-i="'+i+'"'+(q.done?" disabled":"")+' aria-label="Произведение '+(i+1)+'"><img src="'+c.img+'" alt="">'+(num?'<span class="n">'+num+'</span>':"")+(q.done?'<span class="cap">'+esc(c.t)+'<br>'+esc((val(c,"Время")||"").split("·")[0].trim())+'</span>':"")+'</button>'}).join("")+'</div></div>'}
   else if(P.m==="error"){const okPick=chosen&&q.rows[q.pick].bad;
     body=pic(q.c,"")+'<div class="body"><h3 class="ttl">'+esc(q.c.t)+'</h3><div class="prompt" style="text-align:left;font-size:15px;color:var(--mute);margin:4px 0 0">'+(chosen?(okPick?"Ошибка найдена!":"Эта строка верная. Ошибка — в красной"):"Одна строка неверна — нажми на неё")+'</div><div class="facts">'+q.rows.map((r,i)=>'<button class="erow'+(chosen?(r.bad?" no":i===q.pick?" ok":""):"")+'" data-i="'+i+'"'+(chosen?" disabled":"")+'><span class="lab">'+esc(r.l)+'</span><span class="val">'+esc(r.a)+(chosen&&r.bad?'<span class="fix">На самом деле: '+esc(r.right)+'</span>':"")+'</span></button>').join("")+'</div></div>'}
-  const sb=chosen?'<button class="show" id="nx">'+(P.i+1<P.q.length?"Дальше":"Итог")+'</button>':P.m==="chrono"?'<button class="show" id="chk"'+(q.sel.length<4?" disabled":"")+'>Проверить</button>':"";
+  const sb=chosen?'<button class="show" id="nx">'+(P.i+1<P.q.length?"Дальше":"Итог")+'</button>':P.m==="chrono"?'<button class="show" id="chk"'+(q.sel.length<4?" disabled":"")+'>Проверить</button>':P.m==="type"?'<button class="show" id="tchk">Проверить</button>':"";
   box.innerHTML=top+prog+'<div class="cardx">'+body+'</div><div class="sbar">'+sb+'</div>';
   bindX();
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(q.a!=null)return;q.a=+b.dataset.i;if(q.opts[q.a]===(q.c||q.t))P.ok++;bump("p");renderP()});
   box.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,p=q.sel.indexOf(i);if(p>=0)q.sel.splice(p,1);else if(q.sel.length<4)q.sel.push(i);renderP()});
   box.querySelectorAll(".erow").forEach(b=>b.onclick=()=>{if(q.pick!=null)return;q.pick=+b.dataset.i;if(q.rows[q.pick].bad)P.ok++;bump("p");renderP()});
   const ck=$("#chk");if(ck)ck.onclick=()=>{const order=[...q.items].sort((a,b)=>a.y-b.y);q.done=true;q.right=order.every((c,j)=>q.items[q.sel[j]]===c);if(q.right)P.ok++;bump("p");renderP()};
-  const nx=$("#nx");if(nx)nx.onclick=()=>{P.i++;renderP();scrollTo(0,0)}}
+  const nx=$("#nx");if(nx)nx.onclick=()=>{P.i++;renderP();scrollTo(0,0)};
+  if(P.m==="type"){laySeg();const ins=[...box.querySelectorAll(".tin .inp")];
+    ins.forEach((el,j)=>{el.oninput=()=>{q.typed[el.dataset.l]=el.value};el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(ins[j+1])ins[j+1].focus();else checkType(q)}}});
+    const tc=$("#tchk");if(tc)tc.onclick=()=>checkType(q)}}
+function checkType(q){if(q.done)return;const c=q.c;
+  q.res=askFor(c).map(l=>{const v=(q.typed[l]||"").trim(),ok=fieldHit(c,l,v);if(FL.includes(l)){const r=S.fields[l]||(S.fields[l]={ok:0,n:0});r.n++;if(ok)r.ok++}return{l,a:val(c,l)||"",v,ok}});
+  q.done=true;if(q.res.length&&q.res.every(r=>r.ok))P.ok++;bump("p");renderP();scrollTo({top:0,behavior:"smooth"})}
 function cramStart(){let pl=active();if(cram.set==="hard")pl=pl.filter(isHard);
   cram.q=shuf(pl);Object.assign(cram,{i:0,shown:false,ok:0,n:0});P={m:"cram"};renderP()}
 function renderCram(){const box=$("#cramBox");if(!box)return;$("#pS").textContent=cram.ok+"/"+cram.n;
   if(!cram.q.length){box.innerHTML='<div class="done"><h2>'+(cram.set==="hard"?"Сложных пока нет":"Нет карточек")+'</h2><p>Сюда попадут карточки, которые ты забываешь в режиме «Учить».</p></div>';return}
   if(cram.i>=cram.q.length){box.innerHTML='<div class="done"><div class="big"><b style="font-size:26px">'+cram.ok+'/'+cram.n+'</b></div><h2>Круг пройден</h2><p>Помню '+cram.ok+' из '+cram.n+'</p><button class="show" id="again">Ещё круг</button></div>';$("#again").onclick=cramStart;return}
   const c=cram.q[cram.i];
-  box.innerHTML='<div class="cardx">'+pic(c,(cram.i+1)+" из "+cram.q.length)+'<div class="body">'+(cram.shown?ans(c,false):'<div class="prompt">Вспомни и открой ответ</div>')+'</div></div><div class="sbar">'+(cram.shown?'<div class="grades two"><button class="gb ga" id="cn">Не помню</button><button class="gb gg" id="cy">Помню</button></div>':'<button class="show" id="cs">Показать ответ</button>')+'</div>';
+  box.innerHTML='<div class="cardx">'+pic(c,(cram.i+1)+" из "+cram.q.length)+'<div class="body">'+(cram.shown?backHtml(c,[]):'<div class="prompt">Вспомни и открой ответ</div>')+'</div></div><div class="sbar">'+(cram.shown?'<div class="grades two"><button class="gb ga" id="cn">Не помню</button><button class="gb gg" id="cy">Помню</button></div>':'<button class="show" id="cs">Показать ответ</button>')+'</div>';
   if(cram.shown){$("#cn").onclick=()=>{cram.n++;cram.q.splice(Math.min(cram.q.length,cram.i+4),0,c);cram.i++;cram.shown=false;bump("p");renderCram()};
     $("#cy").onclick=()=>{cram.n++;cram.ok++;cram.i++;cram.shown=false;bump("p");renderCram()}}
   else $("#cs").onclick=()=>{cram.shown=true;renderCram()}}
@@ -613,7 +750,7 @@ function renderAll(){const sel=$("#modSel");if(sel.options.length!==MODS.filter(
   $("#allN").textContent=cs.length+" шт.";
   $("#grid").innerHTML=cs.map(c=>{const x=stat(c);return'<button class="it" data-k="'+c.k+'"><div class="th">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':esc(c.q))+'</div><b>'+esc(c.t)+'</b><span class="chip '+x[1]+'">'+x[0]+'</span></button>'}).join("")||'<p class="empty">Ничего не нашлось.</p>';
   $("#grid").querySelectorAll(".it").forEach(b=>b.onclick=()=>openSheet(b.dataset.k))}
-function openSheet(k){const c=card(k);if(!c)return;$("#sheetBody").innerHTML='<div class="cardx">'+pic(c,esc(modName(c.m)))+'<div class="body">'+ans(c,false)+'</div></div>';$("#sheet").hidden=false}
+function openSheet(k){const c=card(k);if(!c)return;$("#sheetBody").innerHTML='<div class="cardx">'+pic(c,esc(modName(c.m)))+'<div class="body">'+backHtml(c,[])+'</div></div>';$("#sheet").hidden=false;$("#sheet").firstElementChild.scrollTop=0}
 $("#closeSheet").onclick=()=>{$("#sheet").hidden=true};$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").hidden=true};
 
 /* ---------- главная ученика ---------- */
@@ -636,7 +773,7 @@ function renderHome(){if(LIVE)livePill();const now=Date.now(),cs=active(),L=list
     return'<button class="mod" data-m="'+m.id+'" aria-pressed="'+on+'"><span class="ck">✓</span><div class="ic">'+ring(pr,84,6,"var(--card2)","url(#gr)")+'<div class="g"><svg viewBox="0 0 24 24">'+(ICON[m.id]||'<circle cx="12" cy="12" r="6" fill="#fff"/>')+'</svg></div></div><b>'+esc(m.name)+'</b><span>'+Math.round(pr*100)+'% выучено · '+mc.length+' карт.</span></button>'}).join(""):'<p class="empty" style="grid-column:1/-1;margin:0">Репетитор пока не открыл ни одного модуля.</p>';
   $("#mods").querySelectorAll(".mod").forEach(b=>b.onclick=()=>{const id=b.dataset.m,ms=S.settings.mods;if(ms.includes(id)){if(ms.length>1)ms.splice(ms.indexOf(id),1)}else ms.push(id);cur=null;persist();renderHome()});
   const fr=FL.map(l=>{const r=S.fields[l];return r&&r.n?{l,p:Math.round(100*r.ok/r.n)}:null}).filter(Boolean);
-  $("#weak").innerHTML=fr.length?'<div class="box">'+fr.map(x=>bar(x.l,x.p)).join("")+'<p>Доля совпадений, когда ты заполняешь поле в режиме «Учить». Это же видит репетитор.</p></div>':'<p class="empty">Заполняй поля в режиме «Учить» — здесь появится, что путаешь чаще: даты, места или авторов.</p>';
+  $("#weak").innerHTML=fr.length?'<div class="box">'+fr.map(x=>bar(x.l,x.p)).join("")+'<p>Доля верных ответов в практике «Напиши ответ» и в «Учить», когда спрашивается только название. Это же видит репетитор.</p></div>':'<p class="empty">Пиши ответы в практике «Напиши ответ» — здесь появится, что путаешь чаще: названия, даты, места или авторов.</p>';
   $("#soon").innerHTML=MODS.filter(m=>!has(m.id)).map(m=>'<div>'+esc(m.name)+'<span>'+(LIVE?"скоро":"в полной версии")+'</span></div>').join("");$("#soonW h2").textContent=LIVE?"Скоро":"Ещё "+MODS.filter(m=>!has(m.id)).length+" модулей — в полной версии";$("#soonW").hidden=LIVE||!MODS.some(m=>!has(m.id));
   const days=[...Array(7)].map((_,i)=>{const from=i===0?0:dayDue(i,now),to=dayDue(i+1,now);return{l:i===0?"сег.":new Date(now+i*DAY).toLocaleDateString("ru-RU",{weekday:"short"}),n:cs.filter(c=>{const s=st(c.k);return s&&s.s==="review"&&s.due>=from&&s.due<to}).length+(i===0?L.nw.length:0)}});
   const mx=Math.max(1,...days.map(x=>x.n));
@@ -644,8 +781,7 @@ function renderHome(){if(LIVE)livePill();const now=Date.now(),cs=active(),L=list
   const hard=cs.filter(isHard).sort((a,b)=>st(b.k).lapses-st(a.k).lapses);
   $("#hardN").textContent=hard.length?hard.length+" шт.":"";
   $("#hard").innerHTML=hard.length?'<div class="rows">'+hard.slice(0,8).map(c=>rowc(c,"забыта "+st(c.k).lapses+" раз")).join("")+'</div>':'<p class="empty">Пока пусто. Сюда попадут карточки, которые ты забываешь чаще других.</p>';
-  $("#hard").querySelectorAll(".rowc").forEach(b=>b.onclick=()=>openSheet(b.dataset.k));
-  $("#perDay").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===S.settings.newPerDay))}
+  $("#hard").querySelectorAll(".rowc").forEach(b=>b.onclick=()=>openSheet(b.dataset.k));}
 
 /* ---------- кабинет репетитора ---------- */
 function period(){const a=new Date(Date.now()-6*DAY),b=new Date(),o={day:"numeric",month:"long"};return a.toLocaleDateString("ru-RU",o)+" — "+b.toLocaleDateString("ru-RU",o)}
@@ -691,28 +827,51 @@ function openReport(id){const k=KIDS.find(x=>x.id===id),txt=repText(k);
   $("#cpRep").onclick=()=>{const cm=$("#cm").value.trim(),full=txt+(cm?"\n\nКомментарий репетитора: "+cm:""),m=$("#cpMsg");try{navigator.clipboard.writeText(full).then(()=>{m.textContent="Скопировано — можно вставить в мессенджер родителям."},()=>{m.textContent="Не получилось скопировать — выделите текст вручную."})}catch(e){m.textContent="Не получилось скопировать — выделите текст вручную."}};
   $("#sheet").firstElementChild.scrollTop=0}
 
+/* ---------- профиль ---------- */
+function applyTheme(t){const r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else delete r.dataset.theme;
+  try{t==="light"||t==="dark"?localStorage.setItem("art-theme",t):localStorage.removeItem("art-theme")}catch(e){}}
+function renderProfile(){const box=$("#prBox"),f=fireInfo();
+  const name=LIVE&&ME?ME.name||ME.login:(S.role==="tutor"?"Репетитор":"Ученик");
+  const sub=LIVE&&ME?({student:"ученик",tutor:"репетитор",admin:"организатор"}[ME.role]||"")+" · логин "+ME.login:"Демо-версия, без входа";
+  let th="auto";try{th=localStorage.getItem("art-theme")||"auto"}catch(e){}
+  const cab=LIVE&&ME&&ME.role!=="student"?'<button class="show" id="prCab" style="margin:-8px 0 26px">'+(ME.role==="admin"?"Кабинет организатора":"Кабинет репетитора")+'</button>':"";
+  box.innerHTML='<div class="topbar"><h2 style="text-align:left;font-size:30px;font-weight:800">Профиль</h2><span class="fp'+(f.met?"":" off")+'" aria-label="Огонёк: '+f.s+' дней подряд">'+FLAME+f.s+'</span></div>'
+   +'<div class="pcard"><span class="av">'+esc(String(name)[0]||"?")+'</span><div><b>'+esc(name)+'</b><span>'+esc(sub)+'</span></div></div>'+cab
+   +'<div class="h"><h2>Оформление</h2></div><div class="sets" style="margin-bottom:26px"><div class="row"><b>Тема</b><div class="seg wide" id="thSeg">'
+     +[["auto","Как в системе"],["light","Светлая"],["dark","Тёмная"]].map(([k,t])=>'<button data-t="'+k+'" aria-pressed="'+(th===k)+'">'+t+'</button>').join("")+'</div></div></div>'
+   +'<div class="h"><h2>Как учить</h2></div><div class="sets" style="margin-bottom:26px">'
+     +'<div class="row"><b>Что спрашивать в карточках</b><div class="seg wide lay" data-lay></div><p>Начни с названий. Когда узнаёшь их уверенно, добавь время, потом место и автора.</p></div>'
+     +'<div class="row"><b>Новых карточек в день</b><div class="seg" id="perDay">'+[10,20,30,50].map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===S.settings.newPerDay)+'">'+n+'</button>').join("")+'</div><p>Карточка возвращается на повтор не реже раза в 30 дней. Огонёк загорается, когда за день набрано '+GOAL+' ответов в любом режиме.</p></div></div>'
+   +'<div class="h"><h2>Аккаунт</h2></div><div class="sets"><button class="danger" id="reset">Сбросить прогресс</button>'
+     +(LIVE?'<button class="btn2" data-out style="display:block;margin-top:8px">Выйти из аккаунта</button>':'<button class="btn2" data-start style="display:block;margin-top:8px">Сменить роль в демо</button>')+'</div>'
+   +'<p class="legal"><a href="legal/offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">Политика обработки данных</a> · <a href="legal/consent.html" target="_blank" rel="noopener">Согласие</a><br>© Насонова П. К., 2026. Все права защищены</p>';
+  laySeg();
+  box.querySelectorAll("#thSeg button").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.t);renderProfile()});
+  box.querySelectorAll("#perDay button").forEach(b=>b.onclick=()=>{S.settings.newPerDay=+b.dataset.n;cur=null;persist();renderProfile()});
+  let armed=false;const r=$("#reset");r.onclick=()=>{if(!armed){armed=true;r.textContent="Точно сбросить? Нажми ещё раз";setTimeout(()=>{armed=false;if(r.isConnected)r.textContent="Сбросить прогресс"},4000);return}
+    const keep={settings:S.settings,role:S.role,tut:S.tut};S=Object.assign(blank(),keep);undo=[];cur=null;flipped=false;persist();toast("<span>Прогресс сброшен</span>");renderProfile()};
+  const pc=$("#prCab");if(pc)pc.onclick=()=>nav(homeOf())}
+
 /* ---------- навигация ---------- */
-const V=["start","home","learn","practice","all","tutor","auth","admin","closed"];
-const ALLOW={student:["home","learn","practice","all"],tutor:["home","learn","practice","all","tutor"],admin:["home","learn","practice","all","admin"]};
+const V=["start","home","learn","practice","all","profile","tutor","auth","admin","closed"];
+const ALLOW={student:["home","learn","practice","all","profile"],tutor:["home","learn","practice","all","profile","tutor"],admin:["home","learn","practice","all","profile","admin"]};
 function go(v,keep){if(LIVE){if(!ME)v=SESS?"closed":"auth";else if(ME.role==="student"&&!ME.active)v="closed";else if(!ALLOW[ME.role].includes(v))v=homeOf()}
   else if(!V.includes(v)||["auth","admin","closed"].includes(v))v=S.role==="tutor"?"tutor":S.role==="student"?"home":"start";view=v;
   const app=$("#app");app.classList.toggle("bare",["start","tutor","auth","admin","closed"].includes(v));app.classList.toggle("study",v==="learn"||(v==="practice"&&!!P.m));
   document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v?"page":"false"));
   document.querySelectorAll(".app>section").forEach(s=>s.hidden=s.id!=="v-"+v);
   $("#sheet").hidden=true;
-  if(v==="home")renderHome();if(v==="learn")renderLearn(true);if(v==="practice")renderP();if(v==="all")renderAll();if(v==="tutor")renderTutor();if(v==="auth")renderAuth();if(v==="admin")renderAdmin();if(v==="closed"&&!keep)renderClosed();scrollTo(0,0)}
+  if(v==="home")renderHome();if(v==="learn")renderLearn(true);if(v==="practice")renderP();if(v==="all")renderAll();if(v==="profile")renderProfile();if(v==="tutor")renderTutor();if(v==="auth")renderAuth();if(v==="admin")renderAdmin();if(v==="closed"&&!keep)renderClosed();scrollTo(0,0)}
 function nav(v){if(location.hash!=="#"+v)location.hash=v;else go(v)}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="practice")P={m:null};nav(b.dataset.v)});
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>nav("home"));
 document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{S.role=b.dataset.role;persist();nav(S.role==="tutor"?"tutor":"home")});
-document.addEventListener("click",e=>{if(e.target.closest("[data-start]"))nav(LIVE?homeOf():"start")});
+document.addEventListener("click",e=>{if(e.target.closest("[data-start]"))nav(LIVE?(ME&&ME.role==="student"?"profile":homeOf()):"start")});
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 $("#goLearn").onclick=()=>nav("learn");$("#undo").onclick=undoLast;$("#q").oninput=renderAll;$("#modSel").onchange=renderAll;
-$("#perDay").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.settings.newPerDay=+b.dataset.n;cur=null;persist();renderHome()});
-let armed=false;$("#reset").onclick=()=>{const r=$("#reset");if(!armed){armed=true;r.textContent="Точно сбросить? Нажми ещё раз";setTimeout(()=>{armed=false;r.textContent="Сбросить прогресс"},4000);return}
-  const keep={settings:S.settings,role:S.role,tut:S.tut};S=Object.assign(blank(),keep);undo=[];cur=null;armed=false;r.textContent="Сбросить прогресс";persist();renderHome()};
-addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  if(view==="learn"){if(e.code==="Space"&&!shown&&cur){e.preventDefault();reveal()}else if(shown&&"1234".includes(e.key))grade(+e.key)}
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(view==="learn"&&cur){if(!flipped){if(e.code==="Space"||(e.key==="Enter"&&e.target.id==="fc")){e.preventDefault();flip()}}
+    else if(["ArrowLeft","1","2"].includes(e.key)){e.preventDefault();fly(false)}else if(["ArrowRight","3","4"].includes(e.key)){e.preventDefault();fly(true)}}
   else if(view==="practice"&&P.m==="cram"&&e.code==="Space"&&!cram.shown&&cram.q[cram.i]){e.preventDefault();cram.shown=true;renderCram()}});
 setInterval(()=>{if(view==="learn"&&!cur&&next())renderLearn();if(view==="home")renderHome()},30000);
 
