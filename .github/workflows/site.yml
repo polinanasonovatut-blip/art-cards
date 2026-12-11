@@ -38,7 +38,7 @@ jobs:
           pip install --quiet pillow
           python tools/make_webp.py
 
-      - name: Шрифты: свои копии вместо Google Fonts
+      - name: "Шрифты, свои копии вместо Google Fonts"
         run: python tools/fetch_fonts.py
 
       - name: Сохранить фото и шрифты в репозиторий
