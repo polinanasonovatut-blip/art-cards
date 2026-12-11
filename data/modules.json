@@ -3,13 +3,13 @@
   "id": "m01",
   "name": "Древний Восток",
   "file": "data/m01.json",
-  "count": 31
+  "count": 46
  },
  {
   "id": "m02",
   "name": "Античность",
   "file": "data/m02.json",
-  "count": 33
+  "count": 54
  },
  {
   "id": "m03",
